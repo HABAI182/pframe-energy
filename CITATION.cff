@@ -13,6 +13,7 @@ url: "https://github.com/HABAI182/pframe-energy"
 version: "1.0.0"
 date-released: "2026-12-25"
 license: MIT
+doi: "10.5281/zenodo.25629019"
 keywords:
   - "p-frame energy"
   - "optimal measures"

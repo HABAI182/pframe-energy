@@ -583,7 +583,7 @@ def check_cff(rep, cff, license_text):
     need = ["cff-version: 1.2.0", "type: software", 'family-names: "He"', 'given-names: "Bailian"', 'affiliation: "Zhejiang University"', f'email: "{EMAIL}"',
             f'orcid: "https://orcid.org/{ORCID}"', f'repository-code: "{REPOS[0]}"', 'version: "1.0.0"', 'date-released: "2026-12-25"', "license: MIT"]
     rep("CITATION.cff: fields", all(x in cff for x in need), [x for x in need if x not in cff])
-    rep("CITATION.cff: no doi field", not re.search(r"^\s*doi\s*:", cff, re.M | re.I))
+    rep("CITATION.cff: minted Zenodo DOI", 'doi: "10.5281/zenodo.25629019"' in cff)
     rep("LICENSE: MIT", license_text.startswith("MIT License") and "Copyright (c) 2026 Bailian He" in license_text)
 
 
@@ -631,7 +631,7 @@ DAMAGE = [("constant of E7", "tex", r"E_7(5)=\frac{36+16\sqrt3}{2079}", r"E_7(5)
     ("reference", "tex", r"\ref{lem:rank}", r"\ref{lem:ranks}"), ("package", "tex", r"\usepackage{booktabs}", r"\usepackage{booktabs}\usepackage{tikz}"),
     ("brace", "tex", r"\begin{abstract}", r"\begin{abstract}{"), ("environment", "tex", r"\end{lemma}", ""), ("dollar sign", "tex", "$5{,}682{,}510$", "$5{,}682{,}510"),
     ("open row", "tex", "$16$ and $41$", "$16$ and $42$"), ("scope", "tex", "They do not contain uniqueness.", ""), ("scope", "tex", "This part has not been formalized", "This part is reliable"),
-    ("doi field", "cff", "license: MIT", 'license: MIT\ndoi: "10.0000/0"'), ("ORCID", "cff", ORCID, ORCID[:-1] + "2"), ("author", "tex", r"\author{Bailian He}", r"\author{}")]
+    ("doi field", "cff", 'doi: "10.5281/zenodo.25629019"', 'doi: "10.5281/zenodo.25629018"'), ("ORCID", "cff", ORCID, ORCID[:-1] + "2"), ("author", "tex", r"\author{Bailian He}", r"\author{}")]
 
 
 def check_log(rep, tex_path):

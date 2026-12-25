@@ -882,7 +882,7 @@
    "detail": "[]"
   },
   {
-   "check": "CITATION.cff: no doi field",
+   "check": "CITATION.cff: minted Zenodo DOI",
    "ok": true,
    "detail": ""
   },
@@ -1433,7 +1433,7 @@
    "applied": true,
    "detected": true,
    "by": [
-    "CITATION.cff: no doi field"
+    "CITATION.cff: minted Zenodo DOI"
    ]
   },
   {
