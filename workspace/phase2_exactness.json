@@ -1,0 +1,278 @@
+{
+ "method": "L fixed to E*; kernels, zero slack and zero gradient at all contacts (including kink slopes at zero inner products) eliminated linearly; tau = largest common margin (slack >= tau*h, contact Hessian >= 2 tau). tau > 0 means an exact zero-gap certificate exists.",
+ "cases": {
+  "m3_p7": {
+   "verdict": "EXACT",
+   "basis": "rigorous: exact certificate accepted by verify_exact_cert.py; gap is exactly 0",
+   "K": 7,
+   "d": 8,
+   "E_star": 0.12486714379944985,
+   "E_star_exact": "degree 4: Q(a), 45a^4-30a^2+1=0",
+   "E_star_field_coefficients": [
+    "-162950051766899/98874621984027660",
+    "-55977839235063/3295820732800922",
+    "807564144277293/6591641465601844",
+    "411466298097915/3295820732800922"
+   ],
+   "float_margin_sdp": {
+    "min_linear_margin": 0.0032,
+    "min_contact_hessian_eig": 0.00065,
+    "solver_status": "AlmostSolved",
+    "tau": 0.00032335,
+    "sampled_min_slack_over_h": 0.00022255,
+    "reduced_block_sizes": [
+     7,
+     9,
+     9,
+     8,
+     9,
+     8,
+     8,
+     9
+    ],
+    "unknowns": 316,
+    "equality_rows": 86,
+    "equality_rank": 62,
+    "log": "kap10_3_7_7_8.log"
+   }
+  },
+  "m7_p5": {
+   "verdict": "EXACT",
+   "basis": "rigorous: exact certificate accepted by verify_exact_cert.py; gap is exactly 0",
+   "K": 6,
+   "d": 8,
+   "E_star": 0.03064589366094374,
+   "E_star_exact": "(36+16*sqrt(3))/2079",
+   "E_star_field_coefficients": [
+    "4/231",
+    "16/2079"
+   ],
+   "float_margin_sdp": {
+    "min_linear_margin": 0.0037,
+    "min_contact_hessian_eig": 0.00044,
+    "solver_status": "AlmostSolved",
+    "tau": 0.00021976,
+    "sampled_min_slack_over_h": 0.00017312,
+    "reduced_block_sizes": [
+     7,
+     9,
+     9,
+     9,
+     8,
+     8,
+     6
+    ],
+    "unknowns": 256,
+    "equality_rows": 106,
+    "equality_rank": 49,
+    "log": "bc10_8.log"
+   }
+  },
+  "m6_p5": {
+   "verdict": "EXACT",
+   "basis": "rigorous: exact certificate accepted by verify_exact_cert.py; gap is exactly 0",
+   "K": 7,
+   "d": 8,
+   "E_star": 0.042488105634494615,
+   "E_star_exact": "(7661+2538*sqrt(6))/326628",
+   "E_star_field_coefficients": [
+    "7661/326628",
+    "141/18146"
+   ],
+   "float_margin_sdp": {
+    "min_linear_margin": 0.014,
+    "min_contact_hessian_eig": 0.00041,
+    "solver_status": "AlmostSolved",
+    "tau": 0.00020369,
+    "sampled_min_slack_over_h": 0.00015465,
+    "reduced_block_sizes": [
+     7,
+     9,
+     9,
+     9,
+     7,
+     8,
+     6,
+     9
+    ],
+    "unknowns": 293,
+    "equality_rows": 110,
+    "equality_rank": 53,
+    "log": "kap10_6_5_7_8.log"
+   }
+  },
+  "m3_p6.5": {
+   "verdict": "NUMERICALLY EXACT (floating point only, not a proof)",
+   "basis": "strictly feasible equality-constrained SDP with L = E*",
+   "float_margin_sdp": {
+    "min_linear_margin": 0.00049,
+    "min_contact_hessian_eig": 0.00062,
+    "solver_status": "AlmostSolved",
+    "tau": 0.0002995,
+    "sampled_min_slack_over_h": 0.00026468,
+    "reduced_block_sizes": [
+     7,
+     9,
+     9,
+     8,
+     9,
+     8,
+     8,
+     9
+    ],
+    "unknowns": 316,
+    "equality_rows": 86,
+    "equality_rank": 62,
+    "log": "pscan_3_6.5_7_8.log"
+   }
+  },
+  "m3_p7.5": {
+   "verdict": "NUMERICALLY EXACT (floating point only, not a proof)",
+   "basis": "strictly feasible equality-constrained SDP with L = E*",
+   "float_margin_sdp": {
+    "min_linear_margin": 0.00043,
+    "min_contact_hessian_eig": 0.00079,
+    "solver_status": "AlmostSolved",
+    "tau": 0.00039245,
+    "sampled_min_slack_over_h": 0.00029906,
+    "reduced_block_sizes": [
+     7,
+     9,
+     9,
+     8,
+     9,
+     8,
+     8,
+     9
+    ],
+    "unknowns": 316,
+    "equality_rows": 86,
+    "equality_rank": 62,
+    "log": "pscan_3_7.5_7_8.log"
+   }
+  },
+  "m3_p7.9": {
+   "verdict": "NUMERICALLY EXACT (floating point only, not a proof)",
+   "basis": "strictly feasible equality-constrained SDP with L = E*",
+   "float_margin_sdp": {
+    "min_linear_margin": 0.00013,
+    "min_contact_hessian_eig": 0.00021,
+    "solver_status": "AlmostSolved",
+    "tau": 0.00010377,
+    "sampled_min_slack_over_h": 7.0761e-05,
+    "reduced_block_sizes": [
+     7,
+     9,
+     9,
+     8,
+     9,
+     8,
+     8,
+     9
+    ],
+    "unknowns": 316,
+    "equality_rows": 86,
+    "equality_rank": 62,
+    "log": "pscan_3_7.9_7_8.log"
+   }
+  },
+  "m7_p4.5": {
+   "verdict": "NUMERICALLY EXACT (floating point only, not a proof)",
+   "basis": "strictly feasible equality-constrained SDP with L = E*",
+   "float_margin_sdp": {
+    "min_linear_margin": 0.01,
+    "min_contact_hessian_eig": 0.00038,
+    "solver_status": "AlmostSolved",
+    "tau": 0.00018983,
+    "sampled_min_slack_over_h": 0.00013618,
+    "reduced_block_sizes": [
+     7,
+     9,
+     9,
+     9,
+     8,
+     8,
+     6
+    ],
+    "unknowns": 256,
+    "equality_rows": 106,
+    "equality_rank": 49,
+    "log": "pscan_7_4.5_6_8.log"
+   }
+  },
+  "m7_p5.5": {
+   "verdict": "NUMERICALLY EXACT (floating point only, not a proof)",
+   "basis": "strictly feasible equality-constrained SDP with L = E*",
+   "float_margin_sdp": {
+    "min_linear_margin": 0.0052,
+    "min_contact_hessian_eig": 0.00032,
+    "solver_status": "AlmostSolved",
+    "tau": 0.00015983,
+    "sampled_min_slack_over_h": 7.802e-05,
+    "reduced_block_sizes": [
+     7,
+     9,
+     9,
+     9,
+     8,
+     8,
+     6
+    ],
+    "unknowns": 256,
+    "equality_rows": 106,
+    "equality_rank": 49,
+    "log": "pscan_7_5.5_6_8.log"
+   }
+  },
+  "m6_p4.5": {
+   "verdict": "NUMERICALLY EXACT (floating point only, not a proof)",
+   "basis": "strictly feasible equality-constrained SDP with L = E*",
+   "float_margin_sdp": {
+    "min_linear_margin": 0.0069,
+    "min_contact_hessian_eig": 0.00019,
+    "solver_status": "AlmostSolved",
+    "tau": 9.6099e-05,
+    "sampled_min_slack_over_h": 7.2138e-05,
+    "reduced_block_sizes": [
+     7,
+     9,
+     9,
+     9,
+     7,
+     8,
+     6,
+     9
+    ],
+    "unknowns": 293,
+    "equality_rows": 110,
+    "equality_rank": 53,
+    "log": "pscan_6_4.5_7_8.log"
+   }
+  },
+  "m6_p5.5": {
+   "verdict": "NUMERICALLY EXACT (floating point only, not a proof)",
+   "basis": "strictly feasible equality-constrained SDP with L = E*",
+   "float_margin_sdp": {
+    "min_linear_margin": 0.021,
+    "min_contact_hessian_eig": 0.00035,
+    "solver_status": "NumericalError",
+    "tau": 0.00017622,
+    "sampled_min_slack_over_h": 0.00011917,
+    "reduced_block_sizes": [
+     7,
+     9,
+     9,
+     9,
+     7,
+     8,
+     6,
+     9
+    ],
+    "unknowns": 293,
+    "equality_rows": 110,
+    "equality_rank": 53,
+    "log": "pscan_6_5.5_7_8.log"
+   }
+  }
+ }
+}
