@@ -1,0 +1,1456 @@
+{
+ "passed": true,
+ "checks": [
+  {
+   "check": "no sorry, admit, native_decide or axiom in the 230 Lean files",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "48, 48 and 40 certificate modules",
+   "ok": true,
+   "detail": "[48, 48, 40]"
+  },
+  {
+   "check": "toolchain and Mathlib version",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "exact: values of the inner products",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "exact: values of the inner products in R^3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "exact: E7: sizes and profiles",
+   "ok": true,
+   "detail": "(63, 28)"
+  },
+  {
+   "check": "exact: E7: design weights and degrees",
+   "ok": true,
+   "detail": "[2, 4]"
+  },
+  {
+   "check": "exact: E7: number of contact triples",
+   "ok": true,
+   "detail": "20"
+  },
+  {
+   "check": "exact: R3: sizes and profiles",
+   "ok": true,
+   "detail": "(6, 10)"
+  },
+  {
+   "check": "exact: R3: design weights and degrees",
+   "ok": true,
+   "detail": "[2, 4]"
+  },
+  {
+   "check": "exact: R3: number of contact triples",
+   "ok": true,
+   "detail": "24"
+  },
+  {
+   "check": "exact: E6: sizes and profiles",
+   "ok": true,
+   "detail": "(36, 27)"
+  },
+  {
+   "check": "exact: E6: design weights and degrees",
+   "ok": true,
+   "detail": "[2, 4]"
+  },
+  {
+   "check": "exact: E6: number of contact triples",
+   "ok": true,
+   "detail": "21"
+  },
+  {
+   "check": "exact: multiplicities of the omitted classes",
+   "ok": true,
+   "detail": "{'E7': ((480, 0), (0, 432)), 'R3': ((10, 0), (0, 6)), 'E6': ((180, 0), (0, 160))}"
+  },
+  {
+   "check": "exact: E7, p = 5: energy (36+16 sqrt3)/2079, weight 7/11+2 sqrt3/33",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "exact: E6, p = 5: energy (7661+2538 sqrt6)/326628, weight (5107+189 sqrt6)/9073",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "exact: R3, p = 7: energy and weight in Q(alpha)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "exact: (T1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "exact: (T2)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "exact: (T3)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "exact: (T4)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "exact: (T5)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "exact: (T4'): unequal nonzero entries next to 1/4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "exact: R3: every maximal compatible set is the 16-line configuration",
+   "ok": true,
+   "detail": "[('b', 28, 2), ('1/3', 26, 2), ('k', 14, 1), ('l', 14, 1), ('a', 28, 2)]"
+  },
+  {
+   "check": "exact: R3: N N^t = 3 I + 2 J",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "exact: R3: Petersen graph, P^2 + P = 2 I + J",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "exact: R3: N P = N + 2 (J - N) - ... on zero-sum vectors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Lean constant E7_p5_bound equals E(5)",
+   "ok": true,
+   "detail": "E7_p5_bound : \u211d := (36 + 16 * \u221a3) / 2079"
+  },
+  {
+   "check": "Lean constant E6_p5_bound equals E(5)",
+   "ok": true,
+   "detail": "E6_p5_bound : \u211d := (7661 + 2538 * \u221a6) / 326628"
+  },
+  {
+   "check": "Lean constant IcosaDodeca_p7_bound equals E(7)",
+   "ok": true,
+   "detail": "[Fraction(-162950051766899, 98874621984027660), Fraction(-55977839235063, 3295820732800922), Fraction(807564144277293, 6591641465601844), Fraction(411466298097915, 3295820732800922)]"
+  },
+  {
+   "check": "Lean definition of alpha",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Lean weights at p = 5 (Export)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Lean weight icoMass equals w_1(7)",
+   "ok": true,
+   "detail": "[-4044118226055725, 34887949365881205, 10715407207933725, -55990072102870125, 6591641465601844, 10635759691657569, -34887949365881205, -10715407207933725, 55990072102870125, 6591641465601844]"
+  },
+  {
+   "check": "E7: verified, no unresolved box, box counts add up",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E7: the 18 cells cover [4, 6]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E7: all blocks positive on all cells",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E7: source digests recorded by the run agree with the files on disk",
+   "ok": true,
+   "detail": "['bb.exe', 'build_cells.py', 'e7_baseline.json', 'e7_cells.json', 'exact_checks.py', 'export_bb.py', 'main.rs', 'make_baseline.py', 'pfcert.py', 'pfcore.py', 'verify_core.py']"
+  },
+  {
+   "check": "E7: control runs complete",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "R3: verified, no unresolved box, box counts add up",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "R3: the 16 cells cover [6, 8]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "R3: all blocks positive on all cells",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "R3: source digests recorded by the run agree with the files on disk",
+   "ok": true,
+   "detail": "['bb.exe', 'build_cells.py', 'exact_checks.py', 'export_bb.py', 'main.rs', 'make_baseline.py', 'pfcert.py', 'pfcore.py', 'r3_baseline.json', 'r3_cells.json', 'verify_core.py']"
+  },
+  {
+   "check": "R3: control runs complete",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E6: verified, no unresolved box, box counts add up",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E6: the 20 cells cover [4, 6]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E6: all blocks positive on all cells",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E6: source digests recorded by the run agree with the files on disk",
+   "ok": true,
+   "detail": "['bb.exe', 'build_cells.py', 'e6_baseline.json', 'e6_cells.json', 'exact_checks.py', 'export_bb.py', 'main.rs', 'make_baseline.py', 'pfcert.py', 'pfcore.py', 'verify_core.py']"
+  },
+  {
+   "check": "E6: control runs complete",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E7: closed forms of A, B, C agree with the inner products",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E7: cancelled formulas for w_1 and E agree with the closed forms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E7: A > C, B > C, 0 < w_1 < 1 at sample exponents",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E7: recorded range of w_1 contains the closed form",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "R3: closed forms of A, B, C agree with the inner products",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "R3: cancelled formulas for w_1 and E agree with the closed forms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "R3: A > C, B > C, 0 < w_1 < 1 at sample exponents",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "R3: recorded range of w_1 contains the closed form",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E6: closed forms of A, B, C agree with the inner products",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E6: cancelled formulas for w_1 and E agree with the closed forms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E6: A > C, B > C, 0 < w_1 < 1 at sample exponents",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E6: recorded range of w_1 contains the closed form",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "integral representation of G_p",
+   "ok": true,
+   "detail": "-8.454839814722725e-08"
+  },
+  {
+   "check": "E7: two-point coefficients in the record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "R3: two-point coefficients in the record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E6: two-point coefficients in the record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E6: two-point coefficients in the record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E6: the inequality of Step 4 fails for n = 2, ..., 6",
+   "ok": true,
+   "detail": "{2: 62.1, 3: 87.0, 4: 106.9438775510204, 5: 122.175, 6: 133.5}"
+  },
+  {
+   "check": "E7: range of rho follows from the range of w_1",
+   "ok": true,
+   "detail": "(0.7144214669762208, 0.843757002315715)"
+  },
+  {
+   "check": "E6: range of rho follows from the range of w_1",
+   "ok": true,
+   "detail": "(0.770191493824136, 0.8889209312078301)"
+  },
+  {
+   "check": "E6: 3 rho is not an integer, rho is not 11/27; E7: rho < 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "compilation log: no error, warning, overfull or underfull box, undefined reference",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "compilation log: between 22 and 30 pages",
+   "ok": true,
+   "detail": "26"
+  },
+  {
+   "check": "paper: closed formulas for A, B, C, E, w_1",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "README: closed formulas",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "paper: midpoint constants in Q(sqrt3), Q(sqrt6), each printed twice",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "paper: E_7(5) and w_1(5) in the displayed equation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: c_0, ..., c_3 equal the coefficients of E(7)",
+   "ok": true,
+   "detail": "[Fraction(-162950051766899, 98874621984027660), Fraction(-55977839235063, 3295820732800922), Fraction(807564144277293, 6591641465601844), Fraction(411466298097915, 3295820732800922)]"
+  },
+  {
+   "check": "paper: w_1(7)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "decimal values of the three minima",
+   "ok": true,
+   "detail": "['0.0306458936', '0.1248671437', '0.0424881056']"
+  },
+  {
+   "check": "README: exact constants",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: design weights per line",
+   "ok": true,
+   "detail": "['\\\\frac8{693}', '\\\\frac5{84}', '\\\\frac1{60}', '\\\\frac3{308}', '\\\\frac9{140}', '\\\\frac2{135}']"
+  },
+  {
+   "check": "paper: design weights of the orbits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: expansion of t^4 in R^7",
+   "ok": true,
+   "detail": "t^4=\\tfrac1{21}+\\tfrac{36}{77}P_2+\\tfrac{16}{33}P_4"
+  },
+  {
+   "check": "paper: expansion of t^6 in R^7",
+   "ok": true,
+   "detail": "t^6=\\tfrac5{231}+\\tfrac{270}{1001}P_2+\\tfrac{16}{33}P_4+\\tfrac{32}{143}P_6"
+  },
+  {
+   "check": "paper: expansion of t^4 in R^6",
+   "ok": true,
+   "detail": "t^4=\\tfrac1{16}+\\tfrac12P_2+\\tfrac7{16}P_4"
+  },
+  {
+   "check": "paper: expansion of t^6 in R^6",
+   "ok": true,
+   "detail": "t^6=\\tfrac1{32}+\\tfrac5{16}P_2+\\tfrac{15}{32}P_4+\\tfrac3{16}P_6"
+  },
+  {
+   "check": "paper: expansion of t^6 in R^3",
+   "ok": true,
+   "detail": "t^6=\\tfrac17+\\tfrac{10}{21}P_2+\\tfrac{24}{77}P_4+\\tfrac{16}{231}P_6"
+  },
+  {
+   "check": "paper: expansion of t^8 in R^3",
+   "ok": true,
+   "detail": "t^8=\\tfrac19+\\tfrac{40}{99}P_2+\\tfrac{48}{143}P_4+\\tfrac{64}{495}P_6+\\tfrac{128}{6435}P_8"
+  },
+  {
+   "check": "paper: table of profiles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: list of the 20 contact triples, E7",
+   "ok": true,
+   "detail": "([], set())"
+  },
+  {
+   "check": "paper: list of the 24 contact triples, R3",
+   "ok": true,
+   "detail": "([], set())"
+  },
+  {
+   "check": "paper: list of the 21 contact triples, E6",
+   "ok": true,
+   "detail": "([], set())"
+  },
+  {
+   "check": "paper: three lists of contact triples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: enumeration in R^3",
+   "ok": true,
+   "detail": "[['c', '\\\\beta', '\\\\frac13', '\\\\frac1{\\\\sqrt5}', '\\\\frac{\\\\sqrt5}3', '\\\\alpha'], ['candidates', '28', '26', '14', '14', '28'], ['maximal cliques', '2', '2', '1', '1', '2'], ['number of lines in each', '16', '16', '16', '16', '16']]"
+  },
+  {
+   "check": "paper: multiplicities of the omitted triples",
+   "ok": true,
+   "detail": "[[480, 432], [10, 6], [180, 160]]"
+  },
+  {
+   "check": "paper: values f(n) in Step 4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: ranges of rho",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper, results: cells [18, 16, 20]",
+   "ok": true,
+   "detail": "['18', '16', '20']"
+  },
+  {
+   "check": "paper, results: three-variable problems [468, 416, 520]",
+   "ok": true,
+   "detail": "['468', '416', '520']"
+  },
+  {
+   "check": "paper, results: boxes [3520458, 5682510, 26968930]",
+   "ok": true,
+   "detail": "['3520458', '5682510', '26968930']"
+  },
+  {
+   "check": "paper, results: unresolved boxes [0, 0, 0]",
+   "ok": true,
+   "detail": "['0', '0', '0']"
+  },
+  {
+   "check": "paper, results: local certificates [6786, 4992, 7800]",
+   "ok": true,
+   "detail": "['6786', '4992', '7800']"
+  },
+  {
+   "check": "paper, results: \\quad of these by test (B) [6457, 4779, 7462]",
+   "ok": true,
+   "detail": "['6457', '4779', '7462']"
+  },
+  {
+   "check": "paper, results: finest cubes",
+   "ok": true,
+   "detail": "['\\\\ell=13', '\\\\ell=14', '\\\\ell=20']"
+  },
+  {
+   "check": "paper, results: lower bound for the eigenvalues of all X_k(p)",
+   "ok": true,
+   "detail": "(['4.205\\\\cdot10^{-5}', '3.146\\\\cdot10^{-6}', '1.032\\\\cdot10^{-6}'], [4.205314532191475e-05, 3.14648376750741e-06, 1.0321980586306084e-06])"
+  },
+  {
+   "check": "paper, results: smallest pivot",
+   "ok": true,
+   "detail": "(['5.05\\\\cdot10^{-5}', '7.49\\\\cdot10^{-6}', '1.63\\\\cdot10^{-6}'], [5.0537798817057e-05, 7.498035550457185e-06, 1.638335988178128e-06])"
+  },
+  {
+   "check": "paper, results: largest \\kappa in \\eqref{eq:contraction}, system \\eqref{eq:linear}",
+   "ok": true,
+   "detail": "(['0.582', '0.0104', '0.248'], [0.5810907021501129, 0.010292378383949917, 0.24736386632592053])"
+  },
+  {
+   "check": "paper, results: largest \\kappa in \\eqref{eq:contraction}, null vectors",
+   "ok": true,
+   "detail": "(['0.0175', '0.00027', '0.0086'], [0.01742939041420278, 0.00026428056022168077, 0.008479219648143988])"
+  },
+  {
+   "check": "paper, results: largest radius of the enclosure of \\theta(p)",
+   "ok": true,
+   "detail": "(['1.7\\\\cdot10^{-15}', '2.6\\\\cdot10^{-19}', '1.3\\\\cdot10^{-16}'], [1.6040341673860161e-15, 2.4709531332721536e-19, 1.245663030445229e-16])"
+  },
+  {
+   "check": "paper, results: smallest half-width of a contact box",
+   "ok": true,
+   "detail": "(['1.26\\\\cdot10^{-3}', '1.10\\\\cdot10^{-4}', '6.78\\\\cdot10^{-5}'], [0.00126454484207411, 0.00011046332719789949, 6.783829081541003e-05])"
+  },
+  {
+   "check": "paper, results: smallest boundary multiplier",
+   "ok": true,
+   "detail": "(['1.29\\\\cdot10^{-3}', '2.76\\\\cdot10^{-4}', '6.90\\\\cdot10^{-5}'], [0.0012970730251005312, 0.0002760769228424416, 6.905373761063279e-05])"
+  },
+  {
+   "check": "paper, results: enclosure of w_1, rounded outwards",
+   "ok": true,
+   "detail": "['[0.72727,0.75901]', '[0.35653,0.35715]', '[0.59999,0.63386]']"
+  },
+  {
+   "check": "paper: downward-rounded eigenvalue bounds in prose match table",
+   "ok": true,
+   "detail": "['4.205\\\\cdot10^{-5}', '3.146\\\\cdot10^{-6}', '1.032\\\\cdot10^{-6}']"
+  },
+  {
+   "check": "README: eigenvalue bounds agree with the paper",
+   "ok": true,
+   "detail": "(['4.205e-05', '3.146e-06', '1.032e-06'], ['4.205\\\\cdot10^{-5}', '3.146\\\\cdot10^{-6}', '1.032\\\\cdot10^{-6}'])"
+  },
+  {
+   "check": "README: cells in `p`",
+   "ok": true,
+   "detail": "['18', '16', '20']"
+  },
+  {
+   "check": "README: boxes",
+   "ok": true,
+   "detail": "['3,520,458', '5,682,510', '26,968,930']"
+  },
+  {
+   "check": "README: unresolved boxes",
+   "ok": true,
+   "detail": "['0', '0', '0']"
+  },
+  {
+   "check": "README: damaged certificates rejected",
+   "ok": true,
+   "detail": "['279/279', '256/256', '412/412']"
+  },
+  {
+   "check": "README: undamaged certificates accepted",
+   "ok": true,
+   "detail": "['3/3', '3/3', '20/20']"
+  },
+  {
+   "check": "paper, controls: damage in the Taylor models in p",
+   "ok": true,
+   "detail": "['234/234', '208/208', '260/260']"
+  },
+  {
+   "check": "paper, controls: damage in the search or in its input",
+   "ok": true,
+   "detail": "['38/38', '41/41', '145/145']"
+  },
+  {
+   "check": "paper, controls: inadmissible input or options",
+   "ok": true,
+   "detail": "['7/7', '7/7', '7/7']"
+  },
+  {
+   "check": "paper, controls: all damaged certificates rejected",
+   "ok": true,
+   "detail": "['279/279', '256/256', '412/412']"
+  },
+  {
+   "check": "paper, controls: undamaged certificates accepted",
+   "ok": true,
+   "detail": "['3/3', '3/3', '20/20']"
+  },
+  {
+   "check": "paper: total 36,171,898 boxes, 947/947 and 26/26 controls",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: every grouped number is a known count",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "paper: every ratio of control runs is a known count",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "README: total 36,171,898 boxes, 947/947 and 26/26 controls",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "README: every grouped number is a known count",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "README: every ratio of control runs is a known count",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "paper, bases: numbers of blocks and degrees",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper, bases: numbers of parameters, equations, triples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper, bases: additional powers",
+   "ok": true,
+   "detail": "[[3, 5], [], [3, 5, 7], [3, 5]]"
+  },
+  {
+   "check": "paper, bases: sizes of the blocks",
+   "ok": true,
+   "detail": "[[10, 9, 9, 8, 8, 7, 7, 6], [10, 9, 9, 8, 8, 7, 7, 6, 6], [15, 14, 14, 13, 13, 12, 12, 11, 11, 10, 10], [11, 10, 10, 9, 9, 8, 8, 7]]"
+  },
+  {
+   "check": "paper: dimensions of the spaces V_k",
+   "ok": true,
+   "detail": "([{0: 2, 4: 1, 5: 1, 6: 3}, {0: 2, 3: 1, 5: 1, 6: 1}, {0: 2, 4: 2, 5: 1, 6: 3, 8: 4, 9: 1, 10: 4}, {0: 2, 4: 2, 5: 1, 6: 3}], [{0: 2, 4: 1, 5: 1, 6: 3}, {0: 2, 3: 1, 5: 1, 6: 1}, {0: 2, 4: 2, 5: 1, 6: 3, 8: 4, 9: 1, 10: 4}, {0: 2, 4: 2, 5: 1, 6: 3}])"
+  },
+  {
+   "check": "paper: partition for E7",
+   "ok": true,
+   "detail": "['4', '65/16', '33/8', '17/4', '35/8', '9/2', '37/8', '19/4', '39/8', '5', '41/8', '21/4', '43/8', '11/2', '45/8', '23/4', '47/8', '95/16', '6']"
+  },
+  {
+   "check": "paper: partitions for R3 and E6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: numbers of cells and problems in the text",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: defective kernel, 2132 unresolved boxes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: blocks treated by Schur complements [7, 13, 12]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: SHA-256 digests of 12 files",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "README: SHA-256 digests of 12 files",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "paper: no other digest",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "README: no other digest",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: Lean files and lines",
+   "ok": true,
+   "detail": "([(72, 12936), (69, 23901), (1, 45), (87, 21396), (1, 39), (230, 58317)], [(72, 12936), (69, 23901), (1, 45), (87, 21396), (1, 39)], (230, 58317))"
+  },
+  {
+   "check": "README: Lean files and lines",
+   "ok": true,
+   "detail": "[[72, 12936, 48], [69, 23901, 48], [1, 45, 0], [87, 21396, 40], [1, 39, 0], [230, 58317, 136]]"
+  },
+  {
+   "check": "paper and README: certificate shard counts match disk",
+   "ok": true,
+   "detail": "([48, 48, 0, 40, 0, 136], [48, 48, 0, 40, 0, 136])"
+  },
+  {
+   "check": "recorded axioms_and_checker.txt: 13 theorems standard axioms and 5 leanchecker PASS",
+   "ok": true,
+   "detail": "(13, True)"
+  },
+  {
+   "check": "paper: size of the two libraries",
+   "ok": true,
+   "detail": "142 files with 36,882 lines and 88 files with 21,435 lines"
+  },
+  {
+   "check": "README: size of the two libraries",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: numbers of certificate modules",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: the 51 Lean names exist",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "main theorems and export modules named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "README: the 8 Lean names exist",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "README: build targets exist",
+   "ok": true,
+   "detail": "['PFrameEnergy', 'PFrameEnergy.E6Dim6P5', 'PFrameEnergy.Export', 'PFrameEnergy.Main', 'PFrameR3P7', 'PFrameR3P7.Export']"
+  },
+  {
+   "check": "paper: toolchain and axioms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "README: toolchain and axioms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the 30 files named in the texts exist",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "README: section number",
+   "ok": true,
+   "detail": "3.9"
+  },
+  {
+   "check": "paper: statements on scope and limits",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "paper: the seven open rows",
+   "ok": true,
+   "detail": "{'\\\\R^3': [11], '\\\\R^4': [11, 24], '\\\\R^5': [16, 41], '\\\\R^6': [22], '\\\\R^8': [36]}"
+  },
+  {
+   "check": "README: the seven open rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: no claim of errors in the literature",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "braces balanced",
+   "ok": true,
+   "detail": "(0, 0)"
+  },
+  {
+   "check": "environments balanced",
+   "ok": true,
+   "detail": "([], [])"
+  },
+  {
+   "check": "dollar signs paired in every paragraph",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "display brackets balanced",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "labels unique",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "no undefined references (83 used)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "bibliography has exactly the 11 entries",
+   "ok": true,
+   "detail": "['BachocVallentin2008', 'BallingerEtAl2009', 'BenedettoFickus2003', 'BGMPV2021', 'BGMPV2022', 'CohnKumar2007', 'CohnWoo2012', 'DelsarteGoethalsSeidel1977', 'EhlerOkoudjou2012', 'Park2026', 'Riley2026']"
+  },
+  {
+   "check": "every citation has an entry",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "every entry is cited",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "only allowed packages, no external files",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "table rows match their column specifications",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "title, author, address, e-mail, ORCID, date, classification",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "CITATION.cff: fields",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "CITATION.cff: no doi field",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "LICENSE: MIT",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: no forbidden words",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "paper: no placeholders",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "paper: ASCII only",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "paper: only the author's e-mail address, no local path",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "README: no forbidden words",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "README: no placeholders",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "README: ASCII only",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "README: only the author's e-mail address, no local path",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "CITATION.cff: no forbidden words",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "CITATION.cff: no placeholders",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "CITATION.cff: ASCII only",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "CITATION.cff: only the author's e-mail address, no local path",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "paper: links to the three repositories",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "README: links to the three repositories",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "controls": [
+  {
+   "damage": "constant of E7 (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: midpoint constants in Q(sqrt3), Q(sqrt6), each printed twice",
+    "paper: E_7(5) and w_1(5) in the displayed equation"
+   ]
+  },
+  {
+   "damage": "constant of E6 (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: midpoint constants in Q(sqrt3), Q(sqrt6), each printed twice"
+   ]
+  },
+  {
+   "damage": "constant of R3 (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: c_0, ..., c_3 equal the coefficients of E(7)"
+   ]
+  },
+  {
+   "damage": "weight of R3 (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: w_1(7)"
+   ]
+  },
+  {
+   "damage": "formula (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: closed formulas for A, B, C, E, w_1"
+   ]
+  },
+  {
+   "damage": "formula (readme)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "README: closed formulas"
+   ]
+  },
+  {
+   "damage": "decimal value (readme)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "decimal values of the three minima"
+   ]
+  },
+  {
+   "damage": "design weight (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: design weights per line"
+   ]
+  },
+  {
+   "damage": "expansion (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: expansion of t^6 in R^7"
+   ]
+  },
+  {
+   "damage": "contact triple (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: list of the 21 contact triples, E6"
+   ]
+  },
+  {
+   "damage": "profile (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: table of profiles"
+   ]
+  },
+  {
+   "damage": "clique table (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: enumeration in R^3"
+   ]
+  },
+  {
+   "damage": "cell count (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper, results: cells [18, 16, 20]"
+   ]
+  },
+  {
+   "damage": "box count (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper, results: boxes [3520458, 5682510, 26968930]",
+    "paper: every grouped number is a known count"
+   ]
+  },
+  {
+   "damage": "total of boxes (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: every grouped number is a known count"
+   ]
+  },
+  {
+   "damage": "total of boxes (readme)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "README: total 36,171,898 boxes, 947/947 and 26/26 controls",
+    "README: every grouped number is a known count"
+   ]
+  },
+  {
+   "damage": "eigenvalue bound rounded up (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper, results: lower bound for the eigenvalues of all X_k(p)",
+    "README: eigenvalue bounds agree with the paper"
+   ]
+  },
+  {
+   "damage": "eigenvalue bound (readme)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "README: eigenvalue bounds agree with the paper"
+   ]
+  },
+  {
+   "damage": "enclosure of the weight (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper, results: enclosure of w_1, rounded outwards"
+   ]
+  },
+  {
+   "damage": "control count (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: total 36,171,898 boxes, 947/947 and 26/26 controls",
+    "paper: every ratio of control runs is a known count"
+   ]
+  },
+  {
+   "damage": "control count (readme)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "README: total 36,171,898 boxes, 947/947 and 26/26 controls"
+   ]
+  },
+  {
+   "damage": "control table (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper, controls: damage in the search or in its input"
+   ]
+  },
+  {
+   "damage": "block size (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper, bases: sizes of the blocks"
+   ]
+  },
+  {
+   "damage": "null space (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: dimensions of the spaces V_k"
+   ]
+  },
+  {
+   "damage": "partition (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: partition for E7"
+   ]
+  },
+  {
+   "damage": "line count (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: every grouped number is a known count",
+    "paper: Lean files and lines"
+   ]
+  },
+  {
+   "damage": "line count (readme)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "README: every grouped number is a known count",
+    "README: Lean files and lines"
+   ]
+  },
+  {
+   "damage": "file count (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: size of the two libraries"
+   ]
+  },
+  {
+   "damage": "shard count (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper and README: certificate shard counts match disk"
+   ]
+  },
+  {
+   "damage": "digest (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: SHA-256 digests of 12 files",
+    "paper: no other digest"
+   ]
+  },
+  {
+   "damage": "digest (readme)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "README: SHA-256 digests of 12 files",
+    "README: no other digest"
+   ]
+  },
+  {
+   "damage": "digest of a source file (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: SHA-256 digests of 12 files",
+    "paper: no other digest"
+   ]
+  },
+  {
+   "damage": "digest assigned to the wrong file (readme)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "README: SHA-256 digests of 12 files"
+   ]
+  },
+  {
+   "damage": "theorem name (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: the 51 Lean names exist",
+    "main theorems and export modules named"
+   ]
+  },
+  {
+   "damage": "module name (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: the 51 Lean names exist"
+   ]
+  },
+  {
+   "damage": "theorem name (readme)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "main theorems and export modules named",
+    "README: the 8 Lean names exist"
+   ]
+  },
+  {
+   "damage": "file name (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "the 31 files named in the texts exist"
+   ]
+  },
+  {
+   "damage": "placeholder (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "title, author, address, e-mail, ORCID, date, classification",
+    "paper: no placeholders"
+   ]
+  },
+  {
+   "damage": "placeholder (readme)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "README: no placeholders"
+   ]
+  },
+  {
+   "damage": "placeholder (cff)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "CITATION.cff: fields",
+    "CITATION.cff: no placeholders"
+   ]
+  },
+  {
+   "damage": "forbidden word (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: no forbidden words"
+   ]
+  },
+  {
+   "damage": "forbidden word (readme)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "README: no forbidden words"
+   ]
+  },
+  {
+   "damage": "forbidden word (cff)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "CITATION.cff: no forbidden words"
+   ]
+  },
+  {
+   "damage": "overclaim (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: no forbidden words"
+   ]
+  },
+  {
+   "damage": "claim of errors in the literature (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: no claim of errors in the literature"
+   ]
+  },
+  {
+   "damage": "citation (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "every citation has an entry",
+    "every entry is cited"
+   ]
+  },
+  {
+   "damage": "uncited entry (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "every entry is cited"
+   ]
+  },
+  {
+   "damage": "missing entry (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "bibliography has exactly the 11 entries",
+    "every citation has an entry",
+    "every entry is cited"
+   ]
+  },
+  {
+   "damage": "reference (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "no undefined references (84 used)"
+   ]
+  },
+  {
+   "damage": "package (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "only allowed packages, no external files"
+   ]
+  },
+  {
+   "damage": "brace (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "braces balanced"
+   ]
+  },
+  {
+   "damage": "environment (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "environments balanced"
+   ]
+  },
+  {
+   "damage": "dollar sign (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "dollar signs paired in every paragraph"
+   ]
+  },
+  {
+   "damage": "open row (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: the seven open rows"
+   ]
+  },
+  {
+   "damage": "scope (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: statements on scope and limits"
+   ]
+  },
+  {
+   "damage": "scope (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "paper: statements on scope and limits"
+   ]
+  },
+  {
+   "damage": "doi field (cff)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "CITATION.cff: no doi field"
+   ]
+  },
+  {
+   "damage": "ORCID (cff)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "CITATION.cff: fields"
+   ]
+  },
+  {
+   "damage": "author (tex)",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "title, author, address, e-mail, ORCID, date, classification"
+   ]
+  }
+ ]
+}

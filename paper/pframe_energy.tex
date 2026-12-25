@@ -1,0 +1,1121 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\DeclareUrlCommand\file{\urlstyle{tt}}
+
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\Ah}{\widehat{A}}
+\newcommand{\Et}{\widetilde{E}}
+\newcommand{\tp}{\mathsf{T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\res}{\mathrm{res}}
+\newcommand{\Step}[1]{\smallskip\noindent\textit{Step #1.}}
+
+\title[Three two-orbit minimizers of the $p$-frame energy]{Optimal measures for the $p$-frame energy:\\ three two-orbit minimizers\\ on their full exponent intervals}
+
+\author{Bailian He}
+\address{Zhejiang University}
+\email{hebailian@zju.edu.cn}
+\urladdr{https://orcid.org/0009-0001-2804-6161}
+\date{December 2026}
+
+\subjclass[2020]{Primary 52A40; Secondary 42A82, 52C17, 90C22, 68V20}
+\keywords{$p$-frame energy, optimal measures, projective designs, three-point bounds, semidefinite programming, interval arithmetic, formal verification}
+
+\begin{document}
+
+\begin{abstract}
+The $p$-frame energy of a Borel probability measure $\mu$ on the unit sphere of $\R^m$ is the double integral of $\abs{\ip xy}^p$ with respect to $\mu\times\mu$. Bilyk, Glazyrin, Matzke, Park and Vlasiuk listed ten configurations of lines which they conjectured to carry minimizing measures on certain intervals of $p$, without proof of optimality. We prove optimality for three of them, for every real $p$ in the whole open interval: the $63+28$ lines of the root system $E_7$ and of the minimal vectors of its dual lattice in $\R^7$ for $4<p<6$; the $6+10$ lines through the vertices of an icosahedron and of the dual dodecahedron in $\R^3$ for $6<p<8$; and the $36+27$ lines of $E_6$ and its dual in $\R^6$ for $4<p<6$. We give closed formulas for the least energy and for the weights of the two orbits, which depend on $p$. In each case the minimizer is unique as a measure on real projective space, up to orthogonal transformations. The lower bounds come from three-point positive definite kernels depending on $p$; their validity on closed subintervals of exponents is verified by outward-rounded interval arithmetic. The deduction of uniqueness from these bounds is a self-contained argument with root lattices and exact algebra. At the exponents $p=5$, $7$ and $5$ the value of the minimum and its attainment have in addition been formally verified in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $\Sph^{m-1}$ be the unit sphere of $\R^m$ and let $p>0$. The \emph{$p$-frame energy} of a Borel probability measure $\mu$ on $\Sph^{m-1}$ is
+\begin{equation}\label{eq:energy}
+I_p(\mu)=\iint_{\Sph^{m-1}\times\Sph^{m-1}}\abs{\ip xy}^p\dd\mu(x)\dd\mu(y).
+\end{equation}
+Small energy means that the mass of $\mu$ is spread over many nearly orthogonal directions. The integrand depends only on the lines $\R x$ and $\R y$, so $I_p(\mu)$ depends only on the image $\bar\mu$ of $\mu$ on the real projective space $\RP^{m-1}$. This paper determines all minimizers of $I_p$ in three cases in which the minimum is attained by a weighted union of two orbits of a finite reflection group, for every $p$ in an interval between consecutive even integers.
+
+\subsection*{Background}
+For $p=2$ the energy of a finite set of unit vectors is the frame potential of Benedetto and Fickus~\cite{BenedettoFickus2003}, whose minimizers are the finite unit norm tight frames. The energy~\eqref{eq:energy} for general $p$ and for probability measures was studied by Ehler and Okoudjou~\cite{EhlerOkoudjou2012}. If $p=2k$ is an even integer, the kernel $\ip xy^{2k}$ is positive definite, and the minimizers are the measures that integrate even polynomials of degree at most $2k$ in the same way as the uniform measure. For finite sets with equal weights these are the projective designs, which belong to the theory of Delsarte, Goethals and Seidel~\cite{DelsarteGoethalsSeidel1977}.
+
+If $p$ is not an even integer, the kernel is not positive definite and the situation is quite different. Bilyk, Glazyrin, Matzke, Park and Vlasiuk~\cite{BGMPV2021} showed that the supports of minimizers have empty interior, and they conjectured that minimizers are discrete. In~\cite{BGMPV2022} they proved that tight projective designs are optimal on intervals between consecutive even integers, by linear programming bounds in the spirit of the universal optimality theorem of Cohn and Kumar~\cite{CohnKumar2007}. They also carried out a numerical search, in the manner of the experimental study~\cite{BallingerEtAl2009} of point configurations, and collected the results in \cite[Table~1]{BGMPV2022}. Among the recent contributions, Park~\cite{Park2026} treats discreteness, finite rank and stability of minimizers, and Riley~\cite{Riley2026} gives a sufficient condition for minimizers on the circle $\Sph^1$ with an application to $p$-frame potentials.
+
+Table~1 of~\cite{BGMPV2022} contains ten configurations whose optimality is conjectured but not proved there. Three of them are unions of two orbits of lines which are dual to each other. We settle these three on the entire open interval of exponents. The other seven rows remain open; they are listed in Section~\ref{sec:remarks}.
+
+\subsection*{Results}
+For a finite set $\mathcal L$ of lines let $\nu_{\mathcal L}$ be the uniform probability measure on $\mathcal L$, regarded as a measure on $\RP^{m-1}$. The configurations are described explicitly in Section~\ref{sec:constructions}.
+
+\begin{maintheorem}\label{thm:e7}
+Let $4<p<6$. Let $\cR$ be the set of the $63$ lines spanned by the roots of $E_7$ in $\R^7$, and let $\cS$ be the set of the $28$ lines spanned by the minimal vectors of the dual lattice $E_7^*$. Put
+\begin{equation}\label{eq:abc7}
+A=\frac{1+32\cdot2^{-p}}{63},\qquad B=\frac{1+27\cdot3^{-p}}{28},\qquad C=\frac{3}{7}\,3^{-p/2}.
+\end{equation}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every Borel probability measure $\mu$ on $\Sph^6$,
+\[
+I_p(\mu)\ge E_7(p)\coloneqq\frac{AB-C^2}{A+B-2C}.
+\]
+\item Equality holds if and only if, up to an orthogonal transformation of $\R^7$,
+\[
+\bar\mu=w_1(p)\,\nu_{\cR}+(1-w_1(p))\,\nu_{\cS},\qquad w_1(p)=\frac{B-C}{A+B-2C}\in(0,1).
+\]
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}\label{thm:r3}
+Let $6<p<8$. Let $\cR$ be the set of the $6$ lines through the vertices of a regular icosahedron centred at the origin of\/ $\R^3$, and let $\cS$ be the set of the $10$ lines through the vertices of the dual dodecahedron, that is, through the centres of its faces. Put $\alpha^2=\frac{5+2\sqrt5}{15}$, $\beta^2=\frac{5-2\sqrt5}{15}$ with $\alpha,\beta>0$, and
+\begin{equation}\label{eq:abc3}
+A=\frac{1+5\cdot5^{-p/2}}{6},\qquad B=\frac{1+6\cdot3^{-p}+3(\sqrt5/3)^p}{10},\qquad C=\frac{\alpha^p+\beta^p}{2}.
+\end{equation}
+Then $I_p(\mu)\ge E_3(p)\coloneqq(AB-C^2)/(A+B-2C)$ for every Borel probability measure $\mu$ on $\Sph^2$. Equality holds if and only if, up to an orthogonal transformation of\/ $\R^3$, $\bar\mu=w_1(p)\nu_{\cR}+(1-w_1(p))\nu_{\cS}$ with $w_1(p)=(B-C)/(A+B-2C)\in(0,1)$.
+\end{maintheorem}
+
+\begin{maintheorem}\label{thm:e6}
+Let $4<p<6$. Let $\cR$ be the set of the $36$ lines spanned by the roots of $E_6$ in $\R^6$, and let $\cS$ be the set of the $27$ lines spanned by the minimal vectors of the dual lattice $E_6^*$. Put
+\begin{equation}\label{eq:abc6}
+A=\frac{1+20\cdot2^{-p}}{36},\qquad B=\frac{1+16\cdot4^{-p}+10\cdot2^{-p}}{27},\qquad C=\frac49\Bigl(\frac38\Bigr)^{p/2}.
+\end{equation}
+Then $I_p(\mu)\ge E_6(p)\coloneqq(AB-C^2)/(A+B-2C)$ for every Borel probability measure $\mu$ on $\Sph^5$. Equality holds if and only if, up to an orthogonal transformation of\/ $\R^6$, $\bar\mu=w_1(p)\nu_{\cR}+(1-w_1(p))\nu_{\cS}$ with $w_1(p)=(B-C)/(A+B-2C)\in(0,1)$. In particular the support of the optimal measure does not change on $(4,6)$: there is no phase transition near $p=4$.
+\end{maintheorem}
+
+At the midpoints of the intervals the formulas give algebraic numbers, listed in Table~\ref{tab:overview}. For these three exponents the inequality $I_p(\mu)\ge E(p)$ and the existence of a measure with equality are also theorems of the proof assistant Lean~4; see Section~\ref{sec:lean}.
+
+\begin{table}[ht]
+\caption{Overview. In all cases $E=(AB-C^2)/(A+B-2C)$ and $w_1=(B-C)/(A+B-2C)$. The numbers $c_0,\dots,c_3$ are given in \eqref{eq:mid3}.}\label{tab:overview}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & $E_7+E_7^*$ & icosahedron $+$ dodecahedron & $E_6+E_6^*$\\
+\midrule
+sphere, exponents & $\Sph^6$, $4<p<6$ & $\Sph^2$, $6<p<8$ & $\Sph^5$, $4<p<6$\\
+lines $n_{\cR}+n_{\cS}$ & $63+28=91$ & $6+10=16$ & $36+27=63$\\
+values $\abs{\ip xy}$, $\R x\ne\R y$ & $0,\frac13,\frac12,\frac1{\sqrt3}$ & $\beta,\frac13,\frac1{\sqrt5},\frac{\sqrt5}3,\alpha$ & $0,\frac14,\frac12,\sqrt{\frac38}$\\[3pt]
+$A(p)$ & $\frac1{63}(1+32\cdot2^{-p})$ & $\frac16(1+5\cdot5^{-p/2})$ & $\frac1{36}(1+20\cdot2^{-p})$\\[3pt]
+$B(p)$ & $\frac1{28}(1+27\cdot3^{-p})$ & $\frac1{10}(1+6\cdot3^{-p}+3(\sqrt5/3)^p)$ & $\frac1{27}(1+16\cdot4^{-p}+10\cdot2^{-p})$\\[3pt]
+$C(p)$ & $\frac37\,3^{-p/2}$ & $\frac12(\alpha^p+\beta^p)$ & $\frac49(3/8)^{p/2}$\\[3pt]
+design weight $w_0$ of $\cR$ & $8/11$ & $5/14$ & $3/5$\\
+midpoint & $p=5$ & $p=7$ & $p=5$\\
+minimum there & $\frac{36+16\sqrt3}{2079}$ & $c_0+c_1\alpha+c_2\alpha^2+c_3\alpha^3$ & $\frac{7661+2538\sqrt6}{326628}$\\
+ & $=0.0306458936\ldots$ & $=0.1248671437\ldots$ & $=0.0424881056\ldots$\\[3pt]
+$w_1$ there & $\frac7{11}+\frac{2\sqrt3}{33}$ & $0.3565375176\ldots$ & $\frac{5107+189\sqrt6}{9073}$\\
+\midrule
+all $p$: lower bound & interval arithmetic & interval arithmetic & interval arithmetic\\
+all $p$: uniqueness & Section~\ref{sec:uniq7} & Section~\ref{sec:uniq3} & Section~\ref{sec:uniq6}\\
+midpoint: minimum & Lean 4 & Lean 4 & Lean 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Remarks on the statements}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item\emph{Uniqueness.} The minimizer is unique as a Borel probability measure on $\RP^{m-1}$, up to the action of $O(m)$. On the sphere $\Sph^{m-1}$ itself minimizers are never unique, because the mass of a line $\{x,-x\}$ can be divided arbitrarily between $x$ and $-x$.
+\item\emph{Endpoints.} The theorems concern the open intervals. By continuity of $I_p(\mu)$ and $E(p)$ in $p$, the lower bound $I_p(\mu)\ge E(p)$ also holds at the endpoints $p\in\{4,6,8\}$. At $p=2k$ with $k\in\{2,3,4\}$ every projective $k$-design, that is, every measure which integrates even polynomials of degree at most $2k$ like the uniform measure, has the least possible energy, so uniqueness does not carry over to the endpoints.
+\item\emph{Weights.} For each of the three unions, \cite[Table~1]{BGMPV2022} gives the weights for which the union is a projective design. Per line they are $\frac8{693}$ and $\frac3{308}$ for $E_7+E_7^*$, $\frac5{84}$ and $\frac9{140}$ for the icosahedron and the dodecahedron, and $\frac1{60}$ and $\frac2{135}$ for $E_6+E_6^*$. It is stated there that the minimizing weights depend on $p$, and the energies in the table are those of the optimal weights. The formulas above give these optimal weights in closed form. They tend to the design weights as $p$ tends to the right end of the interval, and in $\R^3$ also as $p$ tends to the left end (Proposition~\ref{prop:cancel}).
+\end{enumerate}
+
+\subsection*{Method and nature of the proofs}
+The lower bounds are three-point bounds. Bachoc and Vallentin~\cite{BachocVallentin2008} introduced them for kissing numbers, and Cohn and Woo~\cite{CohnWoo2012} used them for energy minimization. We look for a function
+\[
+F_p(x,y,z)=\tfrac13\bigl(\abs{\ip xy}^p+\abs{\ip yz}^p+\abs{\ip zx}^p\bigr)-E(p)-K_p(z;x,y)-K_p(x;y,z)-K_p(y;z,x),
+\]
+where $(x,y)\mapsto K_p(z;x,y)$ is positive definite for every pole $z$. If $F_p\ge0$, then integration against $\mu^3$ gives $I_p(\mu)\ge E(p)$. No kernel that depends polynomially on $p$ can be exact on an interval (Remark~\ref{rem:nopoly}). We therefore construct a family $K_p$ as the solution of a linear system whose coefficients depend analytically on $p$, and we verify its properties on closed subintervals (\emph{cells}) of exponents, not at sample points.
+
+Three kinds of verification are used, and we keep them apart throughout.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \emph{Formal proofs.} For $p=5,7,5$ the least energy is verified in Lean~4 (\file{leanprover/lean4:v4.36.0}, Mathlib \file{v4.36.0}). The main theorems are \lean{PFrameEnergy.e7_p5_isLeast}, \lean{PFrameR3P7.r3_p7_isLeast} and \lean{PFrameEnergy.E6Dim6P5.e6_p5_isLeast}. They do not contain uniqueness.
+\item \emph{Interval arithmetic.} The inequality $F_p\ge0$ and the positivity of the kernels, for every real $p$ in the three open intervals, are proved by a computation with outward rounding. This part has not been formalized; its assumptions are listed in Section~\ref{sec:trust}.
+\item \emph{Conventional proofs.} The formulas for $E(p)$ and $w_1(p)$, the reduction to finitely many verifiable conditions, and uniqueness are proved in this paper. Finite checks in these arguments are exact computations in $\Q(\sqrt3)$, $\Q(\sqrt6)$ and $\Q(\alpha)$. Uniqueness uses the strict inequalities which the interval computation provides.
+\end{enumerate}
+Consequently Theorems~\ref{thm:e7}--\ref{thm:e6} for all $p$ are computer-assisted theorems which depend on the software of tier~(ii), whereas the values of the minima at the three midpoints rest on the Lean kernel alone.
+
+\subsection*{Organization}
+Section~\ref{sec:kernels} contains the constructions, the energy formulas and the kernels. Section~\ref{sec:cert} describes the certificates and their verification on whole intervals. Uniqueness is proved in Section~\ref{sec:unique}. Section~\ref{sec:lean} describes the formal proofs, and Section~\ref{sec:remarks} contains concluding remarks. The software is available in three repositories:
+\begin{itemize}[leftmargin=*]
+\item \url{https://github.com/HABAI182/pframe-energy} (Lean proofs for $E_7+E_7^*$ and $E_6+E_6^*$, this paper);
+\item \url{https://github.com/HABAI182/pframe-r3-p7} (Lean proof for the icosahedron and the dodecahedron);
+\item \url{https://github.com/HABAI182/pframe-intervals} (interval verification for all $p$).
+\end{itemize}
+
+\section{Two-orbit configurations and three-point kernels}\label{sec:kernels}
+
+\subsection{The three configurations}\label{sec:constructions}
+
+We describe representatives of the lines, not normalized. The profiles in Table~\ref{tab:profiles} follow by counting; they have also been recomputed exactly from the coordinates below (\file{src/exact_configurations.py} in the first repository).
+
+\subsubsection*{$E_7+E_7^*$}
+Let $\ell_i=\{i,i+1,i+3\}$, $i\in\Z/7$, be the lines of the Fano plane. The $63$ vectors representing $\cR$ have squared norm $4$. They are the $7$ vectors $2e_i$ and, for each of the $7$ complements of a line $\ell_i$, the $8$ vectors $\sum_{j\notin\ell_i}\pm e_j$ up to a common sign. The $28$ vectors representing $\cS$ have squared norm $3$; they are the vectors $\sum_{j\in\ell_i}\pm e_j$ up to a common sign, four for each $i$. Two lines of the Fano plane meet in one point. So two vectors of $\cS$ with different supports have inner product $\pm1$, and two with the same support also have inner product $\pm1$. This gives the value $\frac13$. Two complements of lines meet in two points, which gives inner products $0,\pm2$ in $\cR$ and the values $0,\frac12$. A line $\ell_i$ and the complement of $\ell_j$ meet in $2$ points if $i\ne j$ and in no point if $i=j$. So the inner products between $\cR$ and $\cS$ are $0,\pm2$, and the value is $2/(2\sqrt3)=1/\sqrt3$.
+
+\subsubsection*{$E_6+E_6^*$}
+The lattice $E_6$ has determinant $3$, so we use $\R^6$ with the quadratic form $\diag(1,1,1,1,1,3)$. The $36$ vectors representing $\cR$ have squared norm $8$: the $20$ vectors $2e_i\pm2e_j$ with $1\le i<j\le5$, and the $16$ vectors $(\pm1,\pm1,\pm1,\pm1,\pm1;1)$ with an even number of minus signs. The $27$ vectors representing $\cS$ have squared norm $48$: the vector $(0,0,0,0,0;4)$, the $10$ vectors $\pm6e_i-2e_6$ with $1\le i\le5$, and the $16$ vectors $(\pm3,\pm3,\pm3,\pm3,\pm3;1)$ with an odd number of minus signs.
+
+\subsubsection*{Icosahedron and dodecahedron}
+Let $\varphi=(1+\sqrt5)/2$. The lines in $\cR$ are represented by $(0,1,\pm\varphi)$, $(1,\pm\varphi,0)$, $(\pm\varphi,0,1)$, of squared norm $2+\varphi$. The lines in $\cS$ are represented by $(1,\pm1,\pm1)$, $(0,\varphi,\pm\varphi^{-1})$, $(\varphi,\pm\varphi^{-1},0)$, $(\pm\varphi^{-1},0,\varphi)$, of squared norm $3$. The inner products are in $\Z[\varphi]$, and the normalized inner products lie in $\Q(\alpha)$, where
+\begin{equation}\label{eq:alpha}
+45\alpha^4-30\alpha^2+1=0,\qquad \varphi=\frac{15\alpha^2-3}4,\qquad \alpha\beta=\frac{\sqrt5}{15}.
+\end{equation}
+
+\begin{table}[ht]
+\caption{Number of lines of each orbit at a given value of $\abs{\ip xz}$, seen from a line $\R z$ in $\cR$ or in $\cS$. The line $\R z$ itself is not listed.}\label{tab:profiles}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & seen from & lines in $\cR$ & lines in $\cS$\\
+\midrule
+$E_7+E_7^*$ & $\cR$ & $32$ at $\frac12$, $30$ at $0$ & $12$ at $\frac1{\sqrt3}$, $16$ at $0$\\[2pt]
+ & $\cS$ & $27$ at $\frac1{\sqrt3}$, $36$ at $0$ & $27$ at $\frac13$\\
+\midrule
+icosahedron $+$ dodecahedron & $\cR$ & $5$ at $\frac1{\sqrt5}$ & $5$ at $\alpha$, $5$ at $\beta$\\[2pt]
+ & $\cS$ & $3$ at $\alpha$, $3$ at $\beta$ & $6$ at $\frac13$, $3$ at $\frac{\sqrt5}3$\\
+\midrule
+$E_6+E_6^*$ & $\cR$ & $20$ at $\frac12$, $15$ at $0$ & $12$ at $\sqrt{\frac38}$, $15$ at $0$\\[2pt]
+ & $\cS$ & $16$ at $\sqrt{\frac38}$, $20$ at $0$ & $16$ at $\frac14$, $10$ at $\frac12$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We call a probability measure on $\RP^{m-1}$ a \emph{projective $k$-design} if it integrates every even polynomial of degree at most $2k$ on $\Sph^{m-1}$ like the uniform measure. Write
+\[
+\sigma_n=\int_{\Sph^{m-1}}\abs{x_1}^n,\qquad\text{so that}\quad \sigma_2=\frac1m,\quad\sigma_4=\frac3{m(m+2)},\quad\sigma_{n+2}=\frac{n+1}{m+n}\,\sigma_n .
+\]
+For $z\in\Sph^{m-1}$ let $M_n(z)=\int\abs{\ip xz}^n\dd\nu(x)$. If $n=2k$, a measure $\nu$ is a projective $k$-design if and only if $I_n(\nu)=\sigma_n$; this holds in particular if $M_n(z)=\sigma_n$ on the support of $\nu$. In all three cases $\nu_\cR$ and $\nu_\cS$ are projective $2$-designs, as Table~\ref{tab:profiles} shows. The measure $w_0\nu_\cR+(1-w_0)\nu_\cS$ with the design weight
+\begin{equation}\label{eq:w0}
+w_0=\tfrac8{11}\ (E_7+E_7^*),\qquad w_0=\tfrac5{14}\ (\R^3),\qquad w_0=\tfrac35\ (E_6+E_6^*)
+\end{equation}
+is a projective $3$-design for $E_7+E_7^*$ and $E_6+E_6^*$, and a projective $4$-design in $\R^3$. Division by the number of lines gives the weights per line quoted in the introduction.
+
+\subsection{The optimal weights}
+
+Fix one of the cases and let $M(p)=\begin{psmallmatrix}A&C\\C&B\end{psmallmatrix}$. Here $A$, $B$, $C$ are the averages of $\abs{\ip xy}^p$ over $\cR\times\cR$, $\cS\times\cS$ and $\cR\times\cS$; by Table~\ref{tab:profiles} they are given by \eqref{eq:abc7}, \eqref{eq:abc3} and \eqref{eq:abc6}. The energy of $w\nu_\cR+(1-w)\nu_\cS$ is
+\begin{equation}\label{eq:quad}
+e_p(w)=Aw^2+2Cw(1-w)+B(1-w)^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:positive}
+In all three cases $A-C>0$, $B-C>0$ and $A+B-2C>0$ for every real $p>4$.
+\end{lemma}
+
+\begin{proof}
+Each of the three expressions is a linear combination of exponentials $\lambda^p$ with $0<\lambda\le1$. By the generalized rule of Descartes, such a combination has at most as many real zeros, counted with multiplicity, as there are sign changes in the sequence of coefficients ordered by~$\lambda$.
+
+Since $\nu_\cR$ and $\nu_\cS$ are projective $2$-designs, $A=B=C=\sigma_p$ for $p=2$ and for $p=4$. So $2$ and $4$ are zeros of all three expressions. For $E_7+E_7^*$ the numbers $\lambda$ in decreasing order are $1,3^{-1/2},\frac12,\frac13$. For $E_6+E_6^*$ they are $1,(\frac38)^{1/2},\frac12,\frac14$. In both cases only the second one has a negative coefficient, so there are at most two sign changes, and there are no zeros besides $2$ and $4$.
+
+In $\R^3$ the numbers are $1,\alpha,\frac{\sqrt5}3,\frac1{\sqrt5},\frac13,\beta$ with $\alpha=0.794\ldots$ and $\beta=0.187\ldots$. The coefficients of $\alpha^p$ and $\beta^p$ are negative and the others are nonnegative. So there are at most three sign changes. For $p=0$ the formulas \eqref{eq:abc3} give $A=B=C=1$, hence $0$ is a third zero, and there are no zeros besides $0,2,4$.
+
+In all cases the expression has no zero for $p>4$, and its limit for $p\to\infty$ is $\frac1{n_\cR}$, $\frac1{n_\cS}$ or $\frac1{n_\cR}+\frac1{n_\cS}$, which is positive.
+\end{proof}
+
+\begin{proposition}\label{prop:weights}
+Let $p>4$. Among the measures $w\nu_\cR+(1-w)\nu_\cS$ with $w\in[0,1]$ the energy has a unique minimum. It is attained at $w_1(p)=(B-C)/(A+B-2C)\in(0,1)$, and its value is $E(p)=(AB-C^2)/(A+B-2C)$. For $w=w_1(p)$ the potential $\int\abs{\ip xz}^p\dd\mu(x)$ equals $E(p)$ at every point $z$ of the support.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:positive} the quadratic function \eqref{eq:quad} has positive leading coefficient $A+B-2C$. Its derivative vanishes at $w_1(p)=\frac{B-C}{(A-C)+(B-C)}\in(0,1)$. At this point
+\[
+Aw_1+C(1-w_1)=\frac{A(B-C)+C(A-C)}{A+B-2C}=\frac{AB-C^2}{A+B-2C}=Cw_1+B(1-w_1).
+\]
+These are the potentials on $\cR$ and on $\cS$, and their average is the energy.
+\end{proof}
+
+\subsubsection*{Midpoint values}
+Inserting $p=5$ into \eqref{eq:abc7} gives $A=\frac2{63}$, $B=\frac5{126}$, $C=\frac{\sqrt3}{63}$. So $A+B-2C=\frac{9-4\sqrt3}{126}$, and
+\begin{equation}\label{eq:mid7}
+E_7(5)=\frac{36+16\sqrt3}{2079},\qquad w_1(5)=\frac{5-2\sqrt3}{9-4\sqrt3}=\frac7{11}+\frac{2\sqrt3}{33}.
+\end{equation}
+In the same way \eqref{eq:abc6} gives, at $p=5$,
+\begin{equation}\label{eq:mid6}
+E_6(5)=\frac{7661+2538\sqrt6}{326628},\qquad w_1(5)=\frac{5107+189\sqrt6}{9073}.
+\end{equation}
+For $p=7$ in $\R^3$ all quantities lie in $\Q(\alpha)$, and \eqref{eq:alpha} yields $E_3(7)=c_0+c_1\alpha+c_2\alpha^2+c_3\alpha^3$ with
+\begin{equation}\label{eq:mid3}
+\begin{aligned}
+c_0&=-\tfrac{162950051766899}{98874621984027660}, & c_1&=-\tfrac{55977839235063}{3295820732800922},\\
+c_2&=\tfrac{807564144277293}{6591641465601844}, & c_3&=\tfrac{411466298097915}{3295820732800922},
+\end{aligned}
+\end{equation}
+and
+\begin{equation}\label{eq:mid3w}
+w_1(7)=\tfrac{-4044118226055725+34887949365881205\,\alpha+10715407207933725\,\alpha^2-55990072102870125\,\alpha^3}{6591641465601844}.
+\end{equation}
+
+\subsection{A decomposition of the potential}\label{sec:decomp}
+
+Let $a=4$ for $E_7+E_7^*$ and $E_6+E_6^*$, and $a=6$ in $\R^3$. The interval in question is $(a,a+2)$. Put
+\[
+q=p-a,\qquad r=a+2-p,\qquad q+r=2,\qquad q,r>0\ \text{ for } a<p<a+2.
+\]
+Define $G_p$ by
+\begin{equation}\label{eq:G}
+\abs t^p=\tfrac r2\abs t^a+\tfrac q2\abs t^{a+2}+qr\,G_p(t),\qquad -1\le t\le1 .
+\end{equation}
+The first two terms are the linear interpolation in the exponent. So $-G_p(t)$ is the second divided difference of the function $s\mapsto\abs t^s$ at the points $a,a+2,p$, and the formula of Hermite and Genocchi gives
+\begin{equation}\label{eq:simplex}
+G_p(t)=-(\log\abs t)^2\iint_{\Delta_2}\abs t^{\lambda_0a+\lambda_1(a+2)+\lambda_2p}\dd\lambda ,
+\end{equation}
+where $\Delta_2$ is the simplex $\lambda_0+\lambda_1+\lambda_2=1$, $\lambda_i\ge0$, with $\dd\lambda=\dd\lambda_1\dd\lambda_2$. Formula \eqref{eq:simplex} defines $G_p$ also for $p=a$ and $p=a+2$. It shows that $G_p\le0$, that $G_p$ depends analytically on $p$ for $t\neq0$, and that $G_p$ is of class $C^2$ on $[-1,1]$, uniformly for $p\in[a,a+2]$, because $a\ge4$.
+
+The numbers $E(p)$ and $w_1(p)$ are given by quotients which become $0/0$ at $p=4$, and which are numerically unstable near the ends of the interval. The decomposition \eqref{eq:G} removes this difficulty. Let $P(p)$ be the symmetric $2\times2$ matrix of the averages of $G_p$, so that
+\begin{equation}\label{eq:Mdec}
+M(p)=\tfrac r2M(a)+\tfrac q2M(a+2)+qr\,P(p).
+\end{equation}
+Let $e=(1,-1)^\tp$, let $\mathbf w_0=(w_0,1-w_0)^\tp$, and let $\kappa_n=e^\tp M(n)e$ for $n=a,a+2$.
+
+\begin{proposition}\label{prop:cancel}
+For $a<p<a+2$ we have $w_1(p)=w_0+rd(p)$ for $E_7+E_7^*$ and $E_6+E_6^*$, and $w_1(p)=w_0+qrd(p)$ in $\R^3$, where
+\[
+d(p)=-\frac{e^\tp P\mathbf w_0}{\frac12\kappa_{a+2}+r\,e^\tp Pe}\qquad\text{and}\qquad
+d(p)=-\frac{e^\tp P\mathbf w_0}{\frac12(r\kappa_a+q\kappa_{a+2})+qr\,e^\tp Pe}
+\]
+respectively. Moreover $E(p)=\frac r2\sigma_a+\frac q2\sigma_{a+2}+qr\,\Et(p)$ with
+\begin{equation}\label{eq:Et}
+\Et(p)=\mathbf w_0^\tp P\mathbf w_0+\bigl(w_1(p)-w_0\bigr)\,e^\tp P\mathbf w_0 .
+\end{equation}
+The denominators are positive on $(a,a+2]$, and also at $p=6$ in $\R^3$. In particular $w_1(p)\to w_0$ as $p\to a+2$ in all cases, and as $p\to6$ in $\R^3$.
+\end{proposition}
+
+\begin{proof}
+Write $\mathbf w=\mathbf w_0+se$. By Proposition~\ref{prop:weights} the optimal $s$ is given by $e^\tp M(p)\mathbf w=0$, that is,
+\[
+s=-\frac{e^\tp M(p)\mathbf w_0}{e^\tp M(p)e}.
+\]
+The weights $\mathbf w_0$ define a projective $\frac{a+2}2$-design. So for $n=a$ and $n=a+2$ we have $M(n)\mathbf w_0=\sigma_n(1,1)^\tp$ and $e^\tp M(n)\mathbf w_0=0$, and by \eqref{eq:Mdec} the numerator is $-qr\,e^\tp P\mathbf w_0$. The denominator is $e^\tp M(p)e=\frac r2\kappa_a+\frac q2\kappa_{a+2}+qr\,e^\tp Pe$. For $a=4$ we have $\kappa_4=0$, since both orbits are projective $2$-designs, and a factor $q$ cancels. Since $e^\tp M(p)\mathbf w=0$, the energy is
+\[
+\mathbf w^\tp M(p)\mathbf w=\mathbf w_0^\tp M(p)\mathbf w=\mathbf w_0^\tp M(p)\mathbf w_0+s\,e^\tp M(p)\mathbf w_0 ,
+\]
+and \eqref{eq:Et} follows from \eqref{eq:Mdec}. The denominators are $e^\tp M(p)e/q$ and $e^\tp M(p)e$, and $e^\tp M(p)e=A+B-2C$ is positive for $p>4$ by Lemma~\ref{lem:positive}.
+\end{proof}
+
+For $E_7+E_7^*$ and $E_6+E_6^*$ the denominator $\frac12\kappa_{6}+r\,e^\tp Pe$ is also positive at $p=4$. This, and the same statement on every closed cell, is part of the interval computation, where the cancelled formulas are used throughout.
+
+\subsection{Three-point kernels}\label{sec:threepoint}
+
+Let $z\in\Sph^{m-1}$ be a pole. For $x,y\in\Sph^{m-1}$ put $u=\ip xz$, $v=\ip yz$, $t=\ip xy$. For $k\ge0$ let $Z_k$ be the reproducing kernel of the harmonic polynomials of degree $k$ on the unit sphere $\Sph^{m-2}$ of $z^\perp$, normalized by $Z_k(1)=1$, and
+\begin{equation}\label{eq:Rk}
+R_k(u,v,t)=\bigl((1-u^2)(1-v^2)\bigr)^{k/2}\,Z_k\!\left(\frac{t-uv}{\sqrt{(1-u^2)(1-v^2)}}\right).
+\end{equation}
+Since $Z_k$ has the parity of $k$, this is a polynomial in $t-uv$ and $(1-u^2)(1-v^2)$. By the addition formula there are harmonic homogeneous polynomials $\Phi_{k,j}$ on $z^\perp$, applied to the orthogonal projection of a point to $z^\perp$, such that
+\begin{equation}\label{eq:addition}
+R_k(\ip xz,\ip yz,\ip xy)=\sum_j\Phi_{k,j}(x)\Phi_{k,j}(y).
+\end{equation}
+Let $b_k(u)$ be a vector of continuous functions on $[-1,1]$ and let $\Ah_k$ be a symmetric positive semidefinite matrix of the same size, for $k=0,\dots,K$. Then
+\begin{equation}\label{eq:kernel}
+K(z;x,y)=\sum_{k=0}^Kb_k(u)^\tp\Ah_k\,b_k(v)\,R_k(u,v,t)
+\end{equation}
+is a continuous positive definite kernel in $(x,y)$ for every $z$. This is the kernel of Bachoc and Vallentin~\cite{BachocVallentin2008}, with a general choice of the functions $b_k$.
+
+\begin{proposition}\label{prop:reduction}
+Let $E\in\R$, and suppose that $\Ah_0,\dots,\Ah_K$ are positive semidefinite and that
+\begin{equation}\label{eq:F}
+F(x,y,z)=\tfrac13\bigl(\abs{\ip xy}^p+\abs{\ip yz}^p+\abs{\ip zx}^p\bigr)-E-K(z;x,y)-K(x;y,z)-K(y;z,x)
+\end{equation}
+is nonnegative for all unit vectors $x,y,z$. Then $I_p(\mu)\ge E$ for every probability measure $\mu$, and
+\begin{equation}\label{eq:exactdefect}
+I_p(\mu)-E=\iiint F\dd\mu^3+3\int\Bigl(\iint K(z;x,y)\dd\mu(x)\dd\mu(y)\Bigr)\dd\mu(z).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Integrate \eqref{eq:F} with respect to $\mu\times\mu\times\mu$ and use Fubini's theorem. All integrands are continuous and bounded. Both terms on the right side of \eqref{eq:exactdefect} are nonnegative.
+\end{proof}
+
+All entries of $b_k$ will have the parity of $k$. Then $K$ does not change if one of the vectors $x,y,z$ is replaced by its negative, and $F(x,y,z)$ is a function of $\abs{\ip xy},\abs{\ip yz},\abs{\ip zx}$ and of the sign $\sigma$ of $\ip xy\ip yz\ip zx$. We call the set of these data the \emph{triple} of $(x,y,z)$, and we speak of the two \emph{sign sectors} $\sigma=\pm1$. A triple with a zero entry belongs to both sectors. A point $(u,v,w)\in[0,1]^3$ with sign $\sigma$ is the triple of three unit vectors if and only if
+\begin{equation}\label{eq:det}
+D_\sigma(u,v,w)=1+2\sigma uvw-u^2-v^2-w^2\ge0 .
+\end{equation}
+If $m\ge3$, this is the condition that the Gram matrix is positive semidefinite.
+
+\subsection{The two-point part}\label{sec:twopoint}
+Let $P_n$ be the Gegenbauer polynomial of degree $n$ for $\Sph^{m-1}$ with $P_n(1)=1$. For even $n$ we have the finite expansions $\abs t^{a}=\sum_nc_n(a)P_n(t)$ and $\abs t^{a+2}=\sum_nc_n(a+2)P_n(t)$ with positive coefficients:
+\begin{align*}
+m=7:&\quad t^4=\tfrac1{21}+\tfrac{36}{77}P_2+\tfrac{16}{33}P_4, &
+t^6&=\tfrac5{231}+\tfrac{270}{1001}P_2+\tfrac{16}{33}P_4+\tfrac{32}{143}P_6,\\
+m=6:&\quad t^4=\tfrac1{16}+\tfrac12P_2+\tfrac7{16}P_4, &
+t^6&=\tfrac1{32}+\tfrac5{16}P_2+\tfrac{15}{32}P_4+\tfrac3{16}P_6,\\
+m=3:&\quad t^6=\tfrac17+\tfrac{10}{21}P_2+\tfrac{24}{77}P_4+\tfrac{16}{231}P_6, &
+t^8&=\tfrac19+\tfrac{40}{99}P_2+\tfrac{48}{143}P_4+\tfrac{64}{495}P_6+\tfrac{128}{6435}P_8 .
+\end{align*}
+The constant terms are $\sigma_a$ and $\sigma_{a+2}$. The addition formula in $\R^m$ with respect to a pole $z$ reads
+\[
+P_n(\ip xy)=\sum_{k=0}^n\gamma_{n,k}\,b_{k,n}(u)\,b_{k,n}(v)\,R_k(u,v,t),\qquad \gamma_{n,k}>0,
+\]
+where $b_{k,n}(u)$ is the Gegenbauer polynomial $C_{n-k}^{(\lambda_k)}(u)$ with $\lambda_k=k+\frac{m-2}2$. We take these functions, for even $n\le N$ and $n\ge k$, among the entries of $b_k$; see Section~\ref{sec:basis}. For $1\le n\le a+2$ put
+\begin{equation}\label{eq:Lambda}
+\kappa_n(p)=\tfrac16\bigl(r\,c_n(a)+q\,c_n(a+2)\bigr),
+\end{equation}
+and let $\kappa_n=0$ for $n=0$, for $n>a+2$, and for the entries of $b_k$ which are not of the form $b_{k,n}$. We look for kernels of the form
+\begin{equation}\label{eq:Ahat}
+\Ah_k(p)=qr\,B_k(p),\qquad B_k(p)=A_k(p)+\frac1{qr}\diag\bigl(\kappa_n(p)\gamma_{n,k}\bigr)_n .
+\end{equation}
+The diagonal part cancels the first two terms of \eqref{eq:G}. With Proposition~\ref{prop:cancel} we obtain
+\begin{equation}\label{eq:slack}
+\frac{F_p(x,y,z)}{qr}=\tfrac13\bigl(G_p(\ip xy)+G_p(\ip yz)+G_p(\ip zx)\bigr)-\Et(p)-\sum_{\mathrm{cyc}}\sum_{k=0}^Kb_k^\tp A_k(p)\,b_k\,R_k ,
+\end{equation}
+where the cyclic sum is over the three choices of the pole. The factor $qr$ has disappeared, and every term on the right is a regular function of $p$ on the closed interval $[a,a+2]$. This is the function that is verified to be nonnegative.
+
+\begin{remark}\label{rem:nopoly}
+There is no family of kernels which is polynomial in $p$ and satisfies the equalities $F_p=0$ at the triples of the optimal configuration for all $p$ in an interval. At $x=y=z$ the equality says that $E(p)=1-3K_p(x;x,x)$, so $E(p)$ would be a polynomial on the interval, and by analyticity on $(4,\infty)$. But $E(p)\to1/(n_\cR+n_\cS)$ as $p\to\infty$, and $E$ is not constant. For this reason the kernel must be computed together with $p$, and cannot be interpolated from finitely many exponents.
+\end{remark}
+
+\section{Certificates on whole intervals of exponents}\label{sec:cert}
+
+In this section we describe the kernels and how the following statement is verified.
+
+\begin{theorem}\label{thm:cert}
+In each of the three cases and for every $p$ in the open interval $(a,a+2)$ there are positive semidefinite matrices $\Ah_k(p)$ such that $F_p\ge0$, with $E=E(p)$, for all unit vectors $x,y,z$. Consequently $I_p(\mu)\ge E(p)$ for every Borel probability measure $\mu$ on $\Sph^{m-1}$.
+\end{theorem}
+
+The interval $[a,a+2]$ is divided into closed cells: $18$ cells for $E_7+E_7^*$, $16$ for $\R^3$, and $20$ for $E_6+E_6^*$. The $16$ cells in $\R^3$ have length $\frac18$. For $E_7+E_7^*$ the partition points are
+\[
+4,\ \tfrac{65}{16},\ \tfrac{33}8,\ \tfrac{17}4,\ \tfrac{35}8,\ \tfrac92,\ \tfrac{37}8,\ \tfrac{19}4,\ \tfrac{39}8,\ 5,\ \tfrac{41}8,\ \tfrac{21}4,\ \tfrac{43}8,\ \tfrac{11}2,\ \tfrac{45}8,\ \tfrac{23}4,\ \tfrac{47}8,\ \tfrac{95}{16},\ 6 .
+\]
+For $E_6+E_6^*$ there are $8$ cells of length $\frac1{16}$ on $[4,\frac92]$ and $12$ cells of length $\frac18$ on $[\frac92,6]$. On each cell everything that depends on $p$ is enclosed for all $p$ in the cell at once. The proof is made for each fixed $p$, so nothing is required to match at the common ends of two cells.
+
+\subsection{The kernel basis}\label{sec:basis}
+The vector $b_k$ consists of the polynomials $b_{k,n}$ for even $n$ with $k\le n\le N$ and, in the cases $E_7+E_7^*$ and $E_6+E_6^*$, of additional functions which are \emph{not polynomials}:
+\begin{equation}\label{eq:extra}
+\abs u^3,\ \abs u^5\ \ (k\text{ even}),\qquad u\abs u^3,\ u\abs u^5\ \ (k\text{ odd}),
+\end{equation}
+and for $E_6+E_6^*$ on $[4,\frac92]$ also $\abs u^7$ for even $k$ and $u\abs u^7$ for odd $k$. In $\R^3$ no additional functions are needed. The parameters are listed in Table~\ref{tab:basis}. For $E_6+E_6^*$ two different kernels are used, on $[4,\frac92]$ and on $[\frac92,6]$.
+
+\begin{table}[ht]
+\caption{Kernel bases and sizes of the systems.}\label{tab:basis}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+ & $E_7+E_7^*$ & $\R^3$ & $E_6+E_6^*$, $[4,\frac92]$ & $E_6+E_6^*$, $[\frac92,6]$\\
+\midrule
+blocks $0,\dots,K$ & $K=7$ & $K=8$ & $K=10$ & $K=7$\\
+degree $N$ & $14$ & $18$ & $22$ & $16$\\
+additional powers of $\abs u$ & $3,5$ & none & $3,5,7$ & $3,5$\\
+sizes of the blocks & $10,9,9,8,$ & $10,9,9,8,8,$ & $15,14,14,13,13,12,$ & $11,10,10,9,$\\
+ & $8,7,7,6$ & $7,7,6,6$ & $12,11,11,10,10$ & $9,8,8,7$\\
+free parameters & $242$ & $274$ & $729$ & $299$\\
+forced equations & $42$ & $62$ & $46$ & $46$\\
+contact triples & $20$ & $24$ & $21$ & $21$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The functions \eqref{eq:extra} are of class $C^2$ on $[-1,1]$ but not $C^3$ at $u=0$. Hence $F_p$ is only of class $C^2$ across a coordinate plane. This causes no difficulty, because $F_p$ depends only on $\abs u,\abs v,\abs w$ and on the sign sector. In each sector, with $u,v,w\ge0$, the kernel part of \eqref{eq:slack} is a polynomial, and only the three terms with $G_p$ are not. All estimates are made in these variables, and neighbourhoods of points with a zero coordinate are one-sided.
+
+\subsection{Null vectors}\label{sec:null}
+Let $\mu^*=\mu^*_p$ be the optimal measure on the configuration, lifted to the sphere symmetrically. If $F_p\ge0$, equality in \eqref{eq:exactdefect} for $\mu^*$ forces $\iint K(z;x,y)\dd\mu^*\dd\mu^*=0$ for each $z$ in its support. By \eqref{eq:addition} this means that the \emph{moment vectors}
+\begin{equation}\label{eq:moment}
+\int b_k(\ip xz)\,\Phi_{k,j}(x)\dd\mu^*(x)
+\end{equation}
+lie in the kernel of $\Ah_k$. Let $V_k=V_k(p)$ be the span of all moment vectors \eqref{eq:moment} with $z\in\cR\cup\cS$, and let $\rho_k=\dim V_k$. The numbers $\rho_k$ which are not $0$ are
+\begin{equation}\label{eq:ranks}
+\begin{array}{ll}
+E_7+E_7^*: & \rho_0=2,\ \rho_4=1,\ \rho_5=1,\ \rho_6=3;\\
+\R^3: & \rho_0=2,\ \rho_3=1,\ \rho_5=1,\ \rho_6=1;\\
+E_6+E_6^*,\ p\le\frac92: & \rho_0=2,\ \rho_4=2,\ \rho_5=1,\ \rho_6=3,\ \rho_8=4,\ \rho_9=1,\ \rho_{10}=4;\\
+E_6+E_6^*,\ p\ge\frac92: & \rho_0=2,\ \rho_4=2,\ \rho_5=1,\ \rho_6=3.
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{lem:rank}
+The dimension of the span of the weighted moment vectors in block $k$ is at most the number $\rho_k$ in \eqref{eq:ranks}, for \emph{every} weight $w\in\R$ of the orbit $\cR$.
+\end{lemma}
+
+\begin{proof}
+The vectors \eqref{eq:moment} have the form $w\,\xi+(1-w)\,\eta$, where $\xi$ and $\eta$ are the averages over the two orbits. By \eqref{eq:addition} their span does not change if the functions $\Phi_{k,j}$ are replaced by $x\mapsto R_k(\ip xz,\ip{x_0}z,\ip x{x_0})$, where $x_0$ runs through the configuration. Let $W(w)$ be the matrix whose columns are the resulting vectors for one pole $z$ in each orbit. A minor of $W(w)$ of size $\rho_k+1$ is a polynomial in $w$ of degree at most $\rho_k+1$. An exact computation in $\Q(\sqrt3)$, $\Q(\sqrt6)$ and $\Q(\alpha)$ (\file{exact_checks.py} in the third repository) shows that $\rank W(w)\le\rho_k$ for $\rho_k+2$ different rational values of~$w$. So all these minors vanish identically. Poles in the same orbit give the same set of vectors up to sign, which is a finite check.
+\end{proof}
+
+This formulation is needed. In block $10$ for $E_6+E_6^*$ the pairs $(\xi,\eta)$ span a space of dimension $5$, but the weighted vectors have rank $4$ for each $w$. A reduction based on the rank of the pairs would impose one condition too many.
+
+Select $\rho_k$ rows $J$ of $V_k$ (regarded as a matrix) such that the submatrix $V_J$ is invertible, let $I$ be the set of the other rows, and put $H=V_IV_J^{-1}$. The invertibility of $V_J$ on every cell is certified by the method of Section~\ref{sec:family}. With Lemma~\ref{lem:rank} this shows that $\dim V_k=\rho_k$. A symmetric matrix $B_k$ with $B_kV_k=0$ is determined by its block $X_k=(B_k)_{II}$:
+\begin{equation}\label{eq:congruence}
+B_k=\begin{pmatrix}I\\-H^\tp\end{pmatrix}X_k\begin{pmatrix}I&-H\end{pmatrix}.
+\end{equation}
+So $B_k\succeq0$ if and only if $X_k\succeq0$. If $X_k\succ0$, then $\ker B_k=\{(Hv,v)\}=V_k$. We call $X_k$ the \emph{reduced block}. The free parameters $\theta$ are the entries of the matrices $(A_k)_{II}$.
+
+\subsection{The projected family}\label{sec:family}
+Let $\cT$ be the finite set of triples of $(x,y,z)$ with $x,y,z$ in the configuration, repetitions allowed (Table~\ref{tab:contacts}). We call them \emph{contact triples}. If $F_p\ge0$ is an exact certificate, then $F_p$ vanishes on $\cT$ and is minimal there. So its gradient vanishes at contact triples in the interior of the region \eqref{eq:det}, and its tangential gradient vanishes at contact triples on the boundary, except at $(1,1,1)$, where the boundary is not smooth. These conditions are linear in $\theta$:
+\begin{equation}\label{eq:linear}
+M(p)\,\theta=b(p).
+\end{equation}
+
+\begin{table}[ht]
+\caption{Contact triples, given by the three absolute values. A superscript denotes the sign of the product; $\pm$ stands for two triples, and no superscript means that an entry is $0$. Here $x=\frac1{\sqrt3}$ for $E_7+E_7^*$, $x=\sqrt{\frac38}$ for $E_6+E_6^*$, and $\iota=\frac1{\sqrt5}$, $\delta=\frac{\sqrt5}3$.}\label{tab:contacts}
+\small
+\begin{tabular}{@{}lp{0.76\textwidth}@{}}
+\toprule
+$E_7+E_7^*$ ($20$) & $(1,1,1)^+$, $(1,\frac12,\frac12)^+$, $(1,\frac13,\frac13)^+$, $(1,x,x)^+$, $(1,0,0)$, $(0,0,0)$, $(0,0,\frac12)$, $(0,0,\frac13)$, $(0,0,x)$, $(0,\frac12,\frac12)$, $(0,\frac12,x)$, $(0,\frac13,x)$, $(0,x,x)$, $(\frac12,\frac12,\frac12)^\pm$, $(\frac13,\frac13,\frac13)^\pm$, $(\frac12,x,x)^+$, $(\frac13,x,x)^\pm$\\[3pt]
+$\R^3$ ($24$) & $(1,1,1)^+$, $(1,\beta,\beta)^+$, $(1,\frac13,\frac13)^+$, $(1,\iota,\iota)^+$, $(1,\delta,\delta)^+$, $(1,\alpha,\alpha)^+$, $(\frac13,\frac13,\frac13)^\pm$, $(\frac13,\frac13,\delta)^\pm$, $(\frac13,\delta,\delta)^+$, $(\iota,\iota,\iota)^\pm$, $(\frac13,\alpha,\alpha)^+$, $(\iota,\alpha,\alpha)^+$, $(\delta,\alpha,\alpha)^+$, $(\beta,\beta,\frac13)^+$, $(\beta,\beta,\iota)^-$, $(\beta,\beta,\delta)^-$, $(\beta,\frac13,\alpha)^\pm$, $(\beta,\iota,\alpha)^\pm$, $(\beta,\delta,\alpha)^+$\\[3pt]
+$E_6+E_6^*$ ($21$) & $(1,1,1)^+$, $(1,\frac12,\frac12)^+$, $(1,\frac14,\frac14)^+$, $(1,x,x)^+$, $(1,0,0)$, $(0,0,0)$, $(0,0,\frac12)$, $(0,0,\frac14)$, $(0,0,x)$, $(0,\frac12,\frac12)$, $(0,\frac12,x)$, $(0,\frac14,x)$, $(0,x,x)$, $(\frac12,\frac12,\frac12)^\pm$, $(\frac12,x,x)^+$, $(\frac12,\frac12,\frac14)^+$, $(\frac12,\frac14,\frac14)^-$, $(\frac14,\frac14,\frac14)^+$, $(\frac14,x,x)^\pm$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:dependent}
+Suppose that $B_kV_k=0$ for all $k$. If $F_p$ vanishes at all contact triples except possibly $(\frac12,\frac12,\frac12)^+$ and $(\frac13,\frac13,\frac13)^+$ for $E_7+E_7^*$, $(\iota,\iota,\iota)^+$ and $(\frac13,\frac13,\frac13)^+$ for $\R^3$, or $(\frac12,\frac12,\frac12)^+$ and $(\frac14,\frac14,\frac14)^+$ for $E_6+E_6^*$, then it vanishes at these two as well.
+\end{lemma}
+
+\begin{proof}
+Let $z$ be a point of the configuration. Integrate $F_p(x,y,z)$ with respect to $\mu^*(x)\mu^*(y)$. By Proposition~\ref{prop:weights} the first three terms give $\frac13(E+E+E)$, which cancels $E$. The kernel with pole $z$ gives $0$, because the moment vectors are in the kernels of the $B_k$. For the kernel with pole $x$, the integral over $y$ is zero for every fixed $x$, for the same reason. So the weighted sum of $F_p$ over all pairs $(x,y)$ is zero. A direct count shows that each of the two omitted triples occurs for poles in one orbit only. The numbers of pairs $(x,y)$ of lines are $480$ and $432$ for $E_7+E_7^*$, $10$ and $6$ for $\R^3$, and $180$ and $160$ for $E_6+E_6^*$, the first for poles in $\cR$ and the second for poles in $\cS$. The weights are positive, so both omitted values are zero.
+\end{proof}
+
+After these two equations have been left out, the system \eqref{eq:linear} consists of the \emph{forced equations} counted in Table~\ref{tab:basis}. Its solution is made explicit as follows. Let $\theta_0(p)$ be a vector of polynomials in $p$ with dyadic coefficients, and let $N$ be a constant dyadic matrix whose number of columns is the number of forced equations. Put
+\begin{equation}\label{eq:theta}
+\theta(p)=\theta_0(p)+N\bigl(M(p)N\bigr)^{-1}\bigl(b(p)-M(p)\theta_0(p)\bigr).
+\end{equation}
+If $M(p)N$ is invertible, then $M(p)\theta(p)=b(p)$ holds exactly. The data $\theta_0$ and $N$ come from numerical semidefinite programming and are not trusted. A bad choice can make the verification fail, but it cannot make a false statement pass.
+
+\begin{lemma}\label{lem:solve}
+Let $c$ be a cell, let $Y$ be a constant matrix, let $\hat y(p)$ be a vector of polynomials, and suppose that, in the maximum norm,
+\begin{equation}\label{eq:contraction}
+\norm{I-Y\,M(p)N}\le\kappa<1\qquad\text{for all }p\in c .
+\end{equation}
+Let $\res(p)=b(p)-M(p)\theta_0(p)-M(p)N\hat y(p)$. Then $M(p)N$ is invertible for all $p\in c$, and the solution $y(p)$ of $M(p)Ny=b(p)-M(p)\theta_0(p)$ satisfies $\norm{y(p)-\hat y(p)}\le\norm{Y\res(p)}/(1-\kappa)$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:contraction} the matrix $YM(p)N$ is invertible, hence so is the square matrix $M(p)N$. The difference $\eta=y-\hat y$ satisfies $M(p)N\eta=\res(p)$, so $\eta=(I-YM(p)N)\eta+Y\res(p)$ and $\norm\eta\le\kappa\norm\eta+\norm{Y\res(p)}$.
+\end{proof}
+
+All functions of $p$ are represented on a cell by Taylor models: a polynomial of degree at most $12$ in the variable $p$ with interval coefficients and a bound for the remainder which is valid on the whole cell. In particular, \eqref{eq:contraction} and the bound for $Y\res(p)$ are proved for all $p$ in the cell, and no values at sample points enter. The largest value of $\kappa$ is $0.582$, and the resulting enclosures of $\theta(p)$ have radius at most $1.7\cdot10^{-15}$ (Table~\ref{tab:results}). The same lemma, applied to $V_J$ in place of $MN$, gives the matrices $H$ of Section~\ref{sec:null}.
+
+\subsection{Remainders in the exponent}
+The function $G_p(t)$ and its derivatives with respect to $t$ up to order $3$ are needed for all $p$ in a cell. For $0<t\le1$ and $L=\log t$, the expansion of \eqref{eq:G} in powers of $p$ about a point of the cell is a double series in $L$. The part of degree greater than $12$ is estimated in two ways: from the explicit series, and from the representation \eqref{eq:simplex}. Differentiation of \eqref{eq:simplex} gives
+\begin{equation}\label{eq:pder}
+\frac{\partial^j}{\partial p^j}G_p(t)=-L^{2+j}\iint_{\Delta_2}\lambda_2^j\,t^{\lambda_0a+\lambda_1(a+2)+\lambda_2p}\dd\lambda ,
+\end{equation}
+which is bounded by means of $\sup_{0<t\le1}\abs{\log t}^nt^s=(n/(es))^n$. The $t$-derivatives of \eqref{eq:pder} are finite sums of terms of the same type with exponents lowered by at most $3$, and these exponents remain positive since $a\ge4$. The verification uses the larger of the two bounds. So it is enough that one of the two derivations is correct.
+
+\subsection{Positive definiteness of the blocks}\label{sec:blocks}
+Let $X_k(p)$ be the reduced block. On a cell which does not touch $a$ or $a+2$ it is enclosed by a polynomial of degree at most $12$ in $p$, with symmetric matrix coefficients and an interval remainder. This polynomial is converted to the Bernstein basis of the cell. If all coefficient matrices, with the remainder added, are positive definite, then so is $X_k(p)$ for all $p$ in the cell, since the Bernstein polynomials are nonnegative with sum $1$. Positive definiteness of a symmetric interval matrix is proved by an $LDL^\tp$ factorization in interval arithmetic with positive pivots. The same test for $X_k-\lambda I$ gives a lower bound $\lambda$ for the eigenvalues.
+
+On the cells at the ends the diagonal terms $\kappa_n\gamma_{n,k}/(qr)$ in \eqref{eq:Ahat} are unbounded. Two devices are used, and each of them is a complete proof for the open side of the cell.
+
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Truncated geometric series.} Let $h$ be the largest value of $q$ on the cell. For $0<q\le h$ and every $D$,
+\[
+\frac1q=\sum_{i\ge0}\frac{(h-q)^i}{h^{i+1}}\ \ge\ T_D(q)\coloneqq\sum_{i=0}^D\frac{(h-q)^i}{h^{i+1}},\qquad 1-qT_D(q)=\Bigl(\frac{h-q}h\Bigr)^{D+1}.
+\]
+The coefficients of $1/q$ in the diagonal are nonnegative, so replacing $1/q$ by $T_D(q)$ gives a lower bound for $X_k$ in the order of symmetric matrices. The degree $D$ is odd, so the last identity shows that $T_D$ is a lower bound for every $q>0$, whatever the point of expansion. The factor $1/r$ is treated in the same way. This one-sided bound is used only here.
+\item \emph{Schur complement.} Let $v=q$ at the left end and $v=r$ at the right end. Then
+\[
+X_k(p)=A(p)+\frac1v\begin{pmatrix}\kappa&0\\0&0\end{pmatrix}
+\]
+with a function $A(p)$ which is regular up to the end, a positive diagonal matrix $\kappa$ on the set $L$ of the degrees $n$ with a singular term, and zero on the set $H$ of the other indices. For $v>0$ the matrix $X_k(p)$ is positive definite if and only if $vA_{LL}+\kappa\succ0$ and
+\begin{equation}\label{eq:schur}
+S(p)=A_{HH}-v\,A_{HL}\bigl(vA_{LL}+\kappa\bigr)^{-1}A_{LH}\succ0 .
+\end{equation}
+The \emph{finite} contributions of \eqref{eq:Ahat}, those with $1/q$ at the right end and with $1/r$ at the left end, are included in $A$. Both matrices are regular on the closed cell and are treated like the blocks on the other cells.
+\end{enumerate}
+
+The number of blocks for which (b) was used is $7$, $13$ and $12$ in the three cases. At $p=a$ and $p=a+2$ themselves the eigenvalue bounds refer to the limit from the open side.
+
+\subsection{Nonnegativity of the slack function}\label{sec:bnb}
+Fix a cell and a sector. The function \eqref{eq:slack} is enclosed by a polynomial of degree $12$ in $p$ whose coefficients are functions of $(u,v,w)$. In the Bernstein basis $\mathcal B_0,\dots,\mathcal B_{12}$ of the cell,
+\begin{equation}\label{eq:bern}
+\frac{F_p}{qr}=\sum_{j=0}^{12}\mathcal B_j(p)\,F_j(u,v,w),\qquad \mathcal B_j\ge0,\qquad \sum_j\mathcal B_j=1 ,
+\end{equation}
+where the remainder in $p$ is included in the constant terms. Each $F_j$ is a sum of a polynomial and of three functions of one variable coming from $G_p$, which are tabulated with enclosures of their derivatives. This gives $13$ functions $F_j$ of three variables for each cell and each sector, that is, $468$, $416$ and $520$ problems in the three cases. Each of them is treated by its own branch and bound search. The contact boxes in (iv) below depend on the cell and the sector, but they are the same for all $j$.
+
+\subsubsection*{The search region}
+The function $F_p$ is symmetric in the three variables, so it suffices to consider $1\ge u\ge v\ge w\ge0$. Such a point lies in a closed dyadic cube whose index triple is also sorted. Hence only cubes with sorted indices are examined. A cube is divided into eight cubes until one of the following applies.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \emph{Infeasible.} An upper bound for the determinant \eqref{eq:det} on the closed cube is negative. Then the cube contains no triple of unit vectors.
+\item \emph{Positive.} A lower bound for $F_j$ on the cube is positive. The bounds are based on a Taylor expansion of second order at the centre of the cube.
+\item \emph{Positive with multiplier.} The bound is positive for $F_j-m_jD_\sigma$, where $m_j$ is an affine function minus a nonnegative multiple of $D_\sigma$, and $m_j\ge0$ is verified on the cube. Since $D_\sigma\ge0$ at feasible points, $F_j\ge F_j-m_jD_\sigma>0$ at these points.
+\item \emph{Contact.} The closed cube is contained in one of the certified boxes around the contact triples described below.
+\end{enumerate}
+
+All numbers are pairs of IEEE~754 double precision numbers, and every operation is followed by outward rounding which does not rely on the rounding mode of the processor. The set $\cT$ is not an assumption of this step. If a contact triple were missing from the list, there would be cubes which are never resolved.
+
+\subsubsection*{Neighbourhoods of the contact triples}
+At a contact triple $c$ in the interior of the region \eqref{eq:det} the function $F_p$ and its gradient vanish by \eqref{eq:linear} and Lemma~\ref{lem:dependent}. Put $\psi_j=F_j$ in this case. At a contact triple with $D_\sigma(c)=0$, $c\ne(1,1,1)$, only the tangential part of the gradient of $F_p$ vanishes. There we put $\psi_j=F_j-m_jD_\sigma$ with a polynomial $m_j$ in $(u,v,w)$ whose value at $c$ is determined by the normal derivative of $F_j$. It is verified that $m_j(c)>0$ and that $m_j\ge0$ on the box considered. In both cases let
+\begin{equation}\label{eq:psi}
+\psi=\sum_j\mathcal B_j(p)\,\psi_j=\frac{F_p}{qr}-m\,D_\sigma,\qquad m=0\ \text{ or }\ m=\sum_j\mathcal B_j(p)\,m_j\ge0 .
+\end{equation}
+Then $\psi$ and its gradient vanish at $c$. This need not be true for the individual $\psi_j$. One of two tests is applied to each $\psi_j$ on a box around $c$, which is one-sided in coordinates that are $0$ or $1$ at $c$.
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=*]
+\item \emph{Hessian.} The Hessian matrix of $\psi_j$ is positive definite on the whole box.
+\item \emph{Quadratic form.} Let $\zeta$ be linear coordinates centred at $c$. One has $\psi_j=\psi_j(c)+\nabla\psi_j(c)\cdot\zeta+\zeta^\tp Q_j(\zeta)\zeta$ with a matrix function $Q_j$ whose enclosure over the box consists of positive definite matrices. The coordinates used in the computation may depend on $j$; this does not matter, since positive definiteness is preserved under linear changes of coordinates.
+\end{enumerate}
+If (A) holds, then $\psi_j$ also has a representation as in (B), with $Q_j(\zeta)=\int_0^1(1-\tau)\nabla^2\psi_j(c+\tau\zeta)\dd\tau$, which is positive definite. Forming the sum \eqref{eq:psi}, where the constant and linear terms cancel, we get
+\begin{equation}\label{eq:quadform}
+\psi=\zeta^\tp Q(\zeta)\zeta,\qquad Q=\sum_j\mathcal B_j(p)\,Q_j\succ0 ,
+\end{equation}
+so $\psi>0$ on the box except at $c$. Test (B) can be explained as follows. By Taylor's formula every monomial of degree at least $3$ in $\psi_j$ can be assigned to any entry of $Q$ whose two variables it contains. Suppose that $\psi_j$ has small curvature $\varepsilon$ in the direction $\zeta_1$ and contains a term $k\zeta_1^2\zeta_2$. The Hessian test needs $\abs{k\zeta_2}\lesssim\varepsilon$, so the box must have a size of order $\varepsilon$. If the term is assigned to the entries $Q_{12}=Q_{21}=\frac12k\zeta_1$, positivity requires only $\frac14k^2\zeta_1^2<\varepsilon Q_{22}$, and a box of size of order $\sqrt\varepsilon$ is possible. For $E_6+E_6^*$ near $p=4$ this difference decides whether the search terminates. The curvature is small there at the contact triples $(1,v,v)$.
+
+At the corner $(1,1,1)$ the three partial derivatives of every $F_j$, and hence those of $F_p/(qr)$, are negative on a box $[1-\varrho,1]^3$. Since $F_p(1,1,1)=0$, it follows that $F_p>0$ at all other points of this box. The certified boxes are reduced by $4.5\cdot10^{-16}$ in each direction before they are used in (iv); this accounts for the distance between a contact triple and its floating-point approximation.
+
+\subsection{Results}\label{sec:results}
+Table~\ref{tab:results} summarizes the verified runs. The number of boxes in the branch and bound method is $36{,}171{,}898$ in total, and none is unresolved.
+
+\begin{table}[ht]
+\caption{Results of the interval verification. Lower bounds are rounded down and upper bounds are rounded up.}\label{tab:results}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $E_7+E_7^*$ & $\R^3$ & $E_6+E_6^*$\\
+\midrule
+interval of exponents & $(4,6)$ & $(6,8)$ & $(4,6)$\\
+cells & $18$ & $16$ & $20$\\
+lower bound for the eigenvalues of all $X_k(p)$ & $4.205\cdot10^{-5}$ & $3.146\cdot10^{-6}$ & $1.032\cdot10^{-6}$\\
+smallest pivot & $5.05\cdot10^{-5}$ & $7.49\cdot10^{-6}$ & $1.63\cdot10^{-6}$\\
+blocks treated by \eqref{eq:schur} & $7$ & $13$ & $12$\\
+largest $\kappa$ in \eqref{eq:contraction}, system \eqref{eq:linear} & $0.582$ & $0.0104$ & $0.248$\\
+largest $\kappa$ in \eqref{eq:contraction}, null vectors & $0.0175$ & $0.00027$ & $0.0086$\\
+largest radius of the enclosure of $\theta(p)$ & $1.7\cdot10^{-15}$ & $2.6\cdot10^{-19}$ & $1.3\cdot10^{-16}$\\
+enclosure of $w_1(p)$ & $[0.72727,0.75901]$ & $[0.35653,0.35715]$ & $[0.59999,0.63386]$\\
+three-variable problems & $468$ & $416$ & $520$\\
+boxes & $3{,}520{,}458$ & $5{,}682{,}510$ & $26{,}968{,}930$\\
+unresolved boxes & $0$ & $0$ & $0$\\
+finest cubes, side $2^{-\ell}$ & $\ell=13$ & $\ell=14$ & $\ell=20$\\
+local certificates & $6{,}786$ & $4{,}992$ & $7{,}800$\\
+\quad of these by test (B) & $6{,}457$ & $4{,}779$ & $7{,}462$\\
+smallest half-width of a contact box & $1.26\cdot10^{-3}$ & $1.10\cdot10^{-4}$ & $6.78\cdot10^{-5}$\\
+smallest boundary multiplier & $1.29\cdot10^{-3}$ & $2.76\cdot10^{-4}$ & $6.90\cdot10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Rounded downward to four significant digits, the certified eigenvalue bounds are $4.205\cdot10^{-5}$, $3.146\cdot10^{-6}$ and $1.032\cdot10^{-6}$. For $E_6+E_6^*$ the smallest value occurs on $[4,\frac92]$. The bounds for the leaves of the search are positive, but they have no meaning as a margin: a cube is accepted as soon as its lower bound, with all rounding errors subtracted, is positive, and $F_p$ is zero at the contact triples.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cert}]
+Let $p\in(a,a+2)$ lie in the cell $c$. By Lemma~\ref{lem:solve} the parameters \eqref{eq:theta} are defined, and by \eqref{eq:congruence} they determine matrices $B_k(p)$ with $B_kV_k=0$. The reduced blocks are positive definite, so $\Ah_k=qrB_k\succeq0$. The function \eqref{eq:slack} is nonnegative by the search described above: let $(u,v,w)$ be a feasible sorted point. If it lies in one of the contact boxes, then $F_p/(qr)=\psi+mD_\sigma\ge0$ by \eqref{eq:psi} and \eqref{eq:quadform}, or $F_p\ge0$ by the argument at the corner. Otherwise, for each $j$, it lies in a cube of type (ii) or (iii) of the search for $F_j$, so $F_j>0$ for all $j$, and $F_p>0$ by \eqref{eq:bern}. Hence $F_p\ge0$, and Proposition~\ref{prop:reduction} applies. The certificate was constructed with $E=E(p)$ through \eqref{eq:Et}.
+\end{proof}
+
+With Proposition~\ref{prop:weights} this proves Theorems~\ref{thm:e7}, \ref{thm:r3} and~\ref{thm:e6}, except for the uniqueness of the minimizers.
+
+\subsection{Damaged certificates}\label{sec:controls}
+A program that always reports success would produce the same final message. Therefore the verifiers were also run on certificates that had been damaged on purpose. All $947$ damaged certificates were rejected ($947/947$), and all $26$ undamaged certificates which were passed through the same calls were accepted ($26/26$). Table~\ref{tab:controls} gives the numbers for the three cases.
+
+\begin{table}[ht]
+\caption{Control runs: rejected damaged certificates and accepted undamaged ones.}\label{tab:controls}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $E_7+E_7^*$ & $\R^3$ & $E_6+E_6^*$\\
+\midrule
+damage in the Taylor models in $p$ & $234/234$ & $208/208$ & $260/260$\\
+damage in the search or in its input & $38/38$ & $41/41$ & $145/145$\\
+inadmissible input or options & $7/7$ & $7/7$ & $7/7$\\
+\midrule
+all damaged certificates rejected & $279/279$ & $256/256$ & $412/412$\\
+undamaged certificates accepted & $3/3$ & $3/3$ & $20/20$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The damage includes changes of $E(p)$ by $10^{-10}$ and $10^{-12}$, changes of single entries of the blocks and of their slopes in $p$, changes of the orbit weights by $10^{-10}$, the omission of one of the equations \eqref{eq:linear}, and the omission of each contact triple in turn. One control for $E_6+E_6^*$ uses an earlier kernel which had passed tests at sample points but is not valid: its slack function becomes negative near $p=4.69$. The search on the cell $[\frac{37}8,\frac{19}4]$ ends with $2132$ unresolved boxes and rejects it. This shows that sampling is not sufficient. The controls show that the programs can reject false certificates; they do not prove that the programs are correct.
+
+\subsection{What has to be trusted}\label{sec:trust}
+The verification consists of a program in Python, which handles the dependence on $p$ and the blocks with the interval arithmetic \file{mpmath.iv} at a precision of $80$ bits, and a program in Rust, which carries out the search with double precision intervals. The proof of Theorem~\ref{thm:cert} relies on the following.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item The arguments in this paper and their implementation in the source files listed in Table~\ref{tab:sha}.
+\item Integers and fractions in Python, and the interval operations $+,-,\times,/$, integer powers and square roots of \file{mpmath} (version 1.3.0). For logarithms and exponentials we assume that the errors are smaller than the relative margin $2^{-66}$ that is added to them. The margin is necessary, since in tests the enclosures of exponentials without it were not always correct. With the margin no failure was found, but this is not a proved bound.
+\item The library \file{numpy} for moving data and for sums of nonnegative error bounds, which are enlarged by the factor $1+10^{-9}$.
+\item IEEE~754 arithmetic in double precision, the correct conversion of decimal numbers, and the Rust compiler (version 1.98.1).
+\item The library \file{sympy}, for one family of identities between rational functions. These identities are those of Proposition~\ref{prop:cancel}, which is also proved above.
+\end{enumerate}
+The numerical solution of the semidefinite programs, the data $\theta_0$ and $N$, the cells, pivots, multipliers and local coordinates need not be trusted. The data $\theta_0$ and $N$ and the cells are stored in the directory \file{workspace} of the third repository. The programs of the numerical optimization which produced them are not included there; they are not needed for the verification. There is at present no second implementation of the interval computation written independently of the first; we regard this as the most useful further test.
+
+\begin{table}[ht]
+\caption{SHA-256 digests of the source files of the interval verification in the directory \protect\file{src} of the third repository. All three runs in Table~\ref{tab:results} used these files.}\label{tab:sha}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+file & SHA-256\\
+\midrule
+\file{pfcore.py} & \texttt{773cece9bfdaa713627b635482279a9ab07e1d333ca9c10887cdeae70ab53ba1}\\
+\file{pfcert.py} & \texttt{4a066990f96d78588310a32993ed62293a9bad62bd16f255b0fdd071401a95f3}\\
+\file{exact_checks.py} & \texttt{48f569713b1093fe9cab27e9746615910912e7a8062b37ff76d2657aa13aa655}\\
+\file{make_baseline.py} & \texttt{b5228c5a04c1e3299e958b0e771039ee4271528b877fa55f005b5b1366dbc4b6}\\
+\file{build_cells.py} & \texttt{a4fa3f7f43099613fb51af1e602ff4a12e5199c2e36534df692f350661474ce4}\\
+\file{export_bb.py} & \texttt{60a514e778be56d1f5475b2079c71b3c2e286c9aff70026b8b3189fa85fd5d34}\\
+\file{verify_core.py} & \texttt{c3f10a13ac9dd81350bb2cc085edf25d743caad3e1c20acc055689ea433ab567}\\
+\file{bb/main.rs} & \texttt{97c0dec500f3c7d82f37327dd695e9932e3d500201da38d88c66c3dc717dcc21}\\
+\file{bb/bb.exe} & \texttt{feff0671e091e8bc808b824ff3d3287d52ef7fa41e3a18fd58e4a01f0911d2f0}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Uniqueness}\label{sec:unique}
+
+\subsection{Strict certificates}\label{sec:strict}
+Fix one of the three cases and an exponent $p$ in the open interval. We consider the following two conditions on the certificate.
+\begin{itemize}[leftmargin=3em]
+\item[(S1)] $F_p\ge0$ for all unit vectors, and $F_p(x,y,z)=0$ if and only if the triple of $(x,y,z)$ belongs to the list $\cT$ of contact triples (Table~\ref{tab:contacts}).
+\item[(S2)] $\Ah_k(p)\succeq0$ and $\ker\Ah_k(p)=V_k(p)$ for $k=0,\dots,K$.
+\end{itemize}
+
+\begin{proposition}\label{prop:strict}
+Conditions \textup{(S1)} and \textup{(S2)} hold for every $p$ in the open intervals.
+\end{proposition}
+
+\begin{proof}
+For (S2), the certified bounds in Table~\ref{tab:results} say that $X_k(p)\succeq\lambda I$ with $\lambda>0$ on the open side of every cell. We have seen after \eqref{eq:congruence} that $X_k\succ0$ implies $\ker B_k=V_k$, and $\Ah_k=qrB_k$ with $qr>0$.
+
+For (S1), the function $F_p$ vanishes on $\cT$ by \eqref{eq:linear} and Lemma~\ref{lem:dependent}. Let $(u,v,w)$ be a feasible sorted point with sign $\sigma$ whose triple is not in $\cT$. Suppose first that it lies in none of the contact boxes. In the search for $F_j$ it lies in a cube of type (ii) or (iii), because cubes of type (i) contain no feasible points. For such a cube there is a strictly positive lower bound, either for $F_j$ itself or for $F_j-m_jD_\sigma$, where $m_jD_\sigma\ge0$ at the point. So $F_j>0$ for all $j$. The $\mathcal B_j(p)$ are nonnegative and have sum $1$, so \eqref{eq:bern} gives $F_p>0$.
+
+Suppose now that the point lies in the box around a contact triple $c\ne(1,1,1)$. It differs from $c$, that is, $\zeta\ne0$. The matrices $Q_j(\zeta)$ are positive definite by test (A) or test (B), hence $\psi=\zeta^\tp Q(\zeta)\zeta>0$ by \eqref{eq:quadform}. The equations \eqref{eq:linear} enter here: they say that the constant and linear terms cancel exactly in the sum \eqref{eq:psi}. If $c$ is in the interior of the region \eqref{eq:det}, then $\psi=F_p/(qr)$, and we are done. If $D_\sigma(c)=0$, the multiplier $m$ is nonnegative on the box and $D_\sigma\ge0$ at the feasible point, so $F_p/(qr)=\psi+mD_\sigma\ge\psi>0$.
+
+Finally let $c=(1,1,1)$. All partial derivatives of $F_p/(qr)$ are negative on the box and $F_p(1,1,1)=0$. Every other point of the box has all coordinates at most $1$ and at least one smaller than $1$, so $F_p>0$ there.
+\end{proof}
+
+\subsection{Consequences for a minimizer}\label{sec:consequences}
+Let $\mu$ be a minimizer of $I_p$, let $\bar\mu$ be its image on $\RP^{m-1}$, and let $\Sigma$ be the support of $\bar\mu$. We choose a unit vector on each line and do not distinguish between a line in $\Sigma$ and its vector. If $\abs{\ip xz}=c$, we say that $x$ and $z$ are \emph{at} $c$, or that $z$ \emph{sees} $x$ at $c$. By Theorem~\ref{thm:cert} and Proposition~\ref{prop:weights}, $I_p(\mu)=E(p)$.
+
+\begin{lemma}\label{lem:support}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The triple of any three elements of $\Sigma$, repetitions allowed, belongs to $\cT$. The set $\Sigma$ is finite.
+\item For every $z\in\Sigma$, every $k\le K$ and every $j$, the vector $\int b_k(\ip xz)\Phi_{k,j}(x)\dd\mu(x)$ lies in $V_k(p)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Both terms on the right side of \eqref{eq:exactdefect} are nonnegative, so both are zero. The function $F_p$ is continuous and nonnegative, hence it vanishes on $(\supp\mu)^3$, and (a) follows from (S1). Only finitely many values of $\abs{\ip xy}$ occur, so different lines in $\Sigma$ have a distance bounded from below, and $\Sigma$ is finite. For (b), the function $z\mapsto\iint K(z;x,y)\dd\mu\dd\mu$ is continuous and nonnegative with integral zero, so it vanishes on $\supp\mu$. By \eqref{eq:addition} it is the sum over $k$ and $j$ of the quadratic forms of $\Ah_k$ at the vectors in question. So these vectors lie in $\ker\Ah_k=V_k$ by (S2).
+\end{proof}
+
+Let $m_\cR=w_1/n_\cR$ and $m_\cS=(1-w_1)/n_\cS$ be the masses of a single line in $\cR$ and in $\cS$ in the optimal configuration, and put
+\begin{equation}\label{eq:rho}
+\rho=\frac{m_\cS}{m_\cR}=\frac{n_\cR}{n_\cS}\Bigl(\frac1{w_1}-1\Bigr),\qquad n_\cR m_\cR+n_\cS m_\cS=1 .
+\end{equation}
+The enclosures of $w_1$ in Table~\ref{tab:results} give, for all $p\in(4,6)$,
+\begin{equation}\label{eq:rhorange}
+0.714\le\rho\le0.844\quad(E_7+E_7^*),\qquad 0.770\le\rho\le0.889\quad(E_6+E_6^*).
+\end{equation}
+
+\begin{lemma}\label{lem:profile}
+Consider $E_7+E_7^*$ or $E_6+E_6^*$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The measure $\bar\mu$ is a projective $2$-design. In particular, for all $x,z\in\Sph^{m-1}$ and $u\in\R^m$,
+\begin{gather}
+\int\ip zy\ip xy\dd\mu(y)=\frac{\ip zx}m,\qquad\int\ip zy^3\ip xy\dd\mu(y)=\frac{3\ip zx}{m(m+2)},\label{eq:design1}\\
+\int\ip uy^4\dd\mu(y)=\frac{3\norm u^4}{m(m+2)}.\label{eq:design2}
+\end{gather}
+\item For every $z\in\Sigma$ there is a real number $\lambda=\lambda(z)$ such that the distribution of $\abs{\ip xz}$ under $\mu$ is $\lambda P_\cR+(1-\lambda)P_\cS$. Here $P_\cR$ and $P_\cS$ are the distributions of $\abs{\ip xz}$ under the optimal configuration, for $z\in\cR$ and $z\in\cS$ respectively.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $n\le N$ the function $x\mapsto b_{k,n}(\ip xz)\Phi_{k,j}(x)$ is a spherical harmonic of degree $n$. Both orbits are projective $2$-designs, so the entries with $n=2$ and $n=4$ of every moment vector \eqref{eq:moment} are zero. The same holds for all vectors in $V_k$, and by Lemma~\ref{lem:support}(b) for the moment vectors of $\mu$. For fixed $z$ and $n$ the functions with $0\le k\le n$ span the space of spherical harmonics of degree $n$, and $K\ge4$. So $\mu$ annihilates the harmonics of degrees $2$ and $4$. The identities hold for the uniform measure, and both sides are integrals of even polynomials of degree at most $4$.
+
+(b) The space $V_0$ is spanned by the two moment vectors of the optimal configuration for $z\in\cR$ and for $z\in\cS$. Hence there are $\lambda,\lambda'\in\R$ such that $\int f(\ip xz)\dd\mu=\lambda\int f\dd P_\cR+\lambda'\int f\dd P_\cS$ for every entry $f$ of $b_0$. The entries of $b_0$ span the even polynomials of degree at most $N$, where $N\ge14$. The constant function gives $\lambda+\lambda'=1$. By Lemma~\ref{lem:support}(a) and Table~\ref{tab:contacts} the number $\abs{\ip xz}^2$ takes at most five values, and a signed measure on five points whose moments of order $0,\dots,4$ are zero is zero, by the Vandermonde determinant.
+\end{proof}
+
+We say that a line $z\in\Sigma$ has \emph{type $\cR$} if $\lambda(z)=1$ and \emph{type $\cS$} if $\lambda(z)=0$. The mass of $z$ itself is the mass at the value $1$. So
+\begin{equation}\label{eq:mass}
+\bar\mu(\{z\})=\lambda(z)m_\cR+(1-\lambda(z))m_\cS .
+\end{equation}
+
+\subsection{Facts on root lattices}
+A \emph{root} in an integral lattice is a vector of squared norm $2$, and a root lattice is a lattice generated by its roots. An integral lattice generated by roots is an orthogonal sum of lattices of types $A_n,D_n,E_6,E_7,E_8$.
+
+\begin{lemma}\label{lem:coxeter}
+Let $\Lambda$ be an irreducible root lattice of rank at most $8$ with Coxeter number $h$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\alpha_1$ is a root, there are $2h-4$ roots $\beta$ with $\ip\beta{\alpha_1}=1$.
+\item If $\alpha_1,\alpha_2$ are roots with $\ip{\alpha_1}{\alpha_2}=1$, there are $h-3$ roots $\beta$ with $\ip\beta{\alpha_1}=\ip\beta{\alpha_2}=1$.
+\item These numbers are $56$ and $27$ for $E_8$. For all other $\Lambda$ they are at most $32$ and $15$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a) we use the identity $\sum_\beta\ip\beta{\alpha_1}^2=2h\norm{\alpha_1}^2=4h$. The roots $\pm\alpha_1$ contribute $8$, and all other roots have products $0,\pm1$. So there are $4h-8$ roots with product $\pm1$, and half of them have product $1$.
+
+(b) Consider the roots with $\ip\beta{\alpha_1}=1$. If $\ip\beta{\alpha_2}=2$, then $\beta=\alpha_2$. If $\ip\beta{\alpha_2}=-1$, then $\ip\beta{\alpha_1-\alpha_2}=2$ and $\beta=\alpha_1-\alpha_2$. Let $n_1$ and $n_0$ be the numbers of roots $\beta$ with $\ip\beta{\alpha_1}=1$ and $\ip\beta{\alpha_2}=1$ or $0$, respectively. By (a), $2h-4=2+n_1+n_0$. The map $\beta\mapsto-s(\beta)$, where $s$ is the reflection in the root $\alpha_1$, sends products $(1,1)$ with $(\alpha_1,\alpha_2)$ to $(1,0)$. Indeed $s(\beta)=\beta-\alpha_1$ has products $(-1,0)$. This is a bijection between the two sets, so $n_1=n_0=h-3$.
+
+(c) The Coxeter numbers are $30$ for $E_8$, $18$ for $E_7$, $12$ for $E_6$, $n+1\le9$ for $A_n$ and $2n-2\le14$ for $D_n$ with $n\le8$.
+\end{proof}
+
+We also use that $E_8$ is unimodular, that its Weyl group is transitive on roots and on pairs of roots with inner product $1$, and that the roots orthogonal to one root, or to a pair of roots with inner product $1$, form root systems of type $E_7$ with $126$ roots and $E_6$ with $72$ roots.
+
+\subsection{\texorpdfstring{Uniqueness for $E_7+E_7^*$}{Uniqueness for E7+E7*}}\label{sec:uniq7}
+Let $4<p<6$ and write $x=1/\sqrt3$. By Table~\ref{tab:profiles} the two distributions have the following masses.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & $1$ & $\frac12$ & $\frac13$ & $x$ & $0$\\
+\midrule
+$P_\cR$ & $m_\cR$ & $32m_\cR$ & $0$ & $12m_\cS$ & $30m_\cR+16m_\cS$\\
+$P_\cS$ & $m_\cS$ & $0$ & $27m_\cS$ & $27m_\cR$ & $36m_\cR$\\
+\bottomrule
+\end{tabular}
+\end{center}
+From Table~\ref{tab:contacts} we read off three facts.
+\begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=3em]
+\item No contact triple contains both $\frac12$ and $\frac13$.
+\item If a contact triple contains $\frac13$ twice, the third entry is $\frac13$ or $1$.
+\item A contact triple which contains $x$ but neither $0$ nor $\frac13$ is $(\frac12,x,x)^+$ or $(1,x,x)^+$.
+\end{enumerate}
+
+\Step1 \emph{Every line in $\Sigma$ has type $\cR$ or type $\cS$.} The masses that $z$ sees at $\frac12$ and $\frac13$ are $32\lambda m_\cR$ and $27(1-\lambda)m_\cS$. By (T1) and Lemma~\ref{lem:support}(a), $z$ cannot see lines at both values, so one of these masses is zero and $\lambda\in\{0,1\}$. By \eqref{eq:mass}, lines of type $\cR$ have mass $m_\cR$ and lines of type $\cS$ have mass $m_\cS$.
+
+\Step2 \emph{There is a line of type $\cS$.} Suppose that all lines have type $\cR$, and hence mass $m_\cR$. Each line sees the mass $12m_\cS>0$ at $x$, that is, $12\rho$ lines. Take $z,y\in\Sigma$ at $x$, with signs such that $\ip zy=x$. We evaluate \eqref{eq:design1} with $m=7$:
+\[
+\int\ip zw\ip yw\dd\mu(w)=\frac x7 .
+\]
+The lines $w=z$ and $w=y$ contribute $2xm_\cR$. Another line $w$ contributes only if $\ip zw$ and $\ip yw$ are not zero. No line of type $\cR$ sees $\frac13$, so by (T3) one of the two values is $x$, the other is $\frac12$, and $\ip zw\ip yw$ has the sign of $\ip zy$. Let $k$ be the number of these lines. Then $2xm_\cR+\frac{kx}2m_\cR=\frac x7$, that is,
+\[
+\frac1{m_\cR}=14+\frac{7k}2 .
+\]
+Each of these lines is at $x$ from $z$ or from $y$. Since $z$ sees $12\rho$ lines at $x$, one of which is $y$, and conversely, we have $k\le2(12\rho-1)$. On the other hand $\frac1{m_\cR}=63+28\rho$ by \eqref{eq:rho}. So $63+28\rho\le14+7(12\rho-1)=7+84\rho$, and $\rho\ge1$. This contradicts \eqref{eq:rhorange}.
+
+\Step3 \emph{A line of type $\cS$ lies in a set $\mathcal C$ of $28$ lines of type $\cS$ which are pairwise at $\frac13$ and span $\R^7$.} Let $z$ have type $\cS$. A line at $\frac13$ from $z$ sees $\frac13$, so it has type $\cS$ and mass $m_\cS$. Hence $z$ sees exactly $27$ lines at $\frac13$. By (T2) the relation ``equal or at $\frac13$'' is an equivalence relation on the lines of type $\cS$, so these $28$ lines are pairwise at $\frac13$. Let $G$ be the Gram matrix of $\mathcal C$. Then $\tr G=28$ and $\tr G^2=28+28\cdot27\cdot\frac19=112$. By the Cauchy--Schwarz inequality for the eigenvalues, $\rank G\ge28^2/112=7$.
+
+\Step4 \emph{Up to an orthogonal transformation, $\mathcal C=\cS$.} Represent the lines of $\mathcal C$ by vectors $s$ with $\ip ss=\frac32$, so that $\ip s{s'}=\pm\frac12$ for different lines. The vectors $(\pm s,\frac1{\sqrt2})\in\R^7\oplus\R$ have squared norm $2$. The inner products between them are $\pm\frac12+\frac12$ for different lines and $-\frac32+\frac12=-1$ for the two signs of the same line. All are integers, so these vectors generate a root lattice $\Lambda$. It contains the root $\omega=(0,\sqrt2)=(s,\frac1{\sqrt2})+(-s,\frac1{\sqrt2})$, and its rank is $8$ by Step~3. The $56$ roots $(\pm s,\frac1{\sqrt2})$ have inner product $1$ with $\omega$, so they belong to the irreducible component of $\omega$. By Lemma~\ref{lem:coxeter} this component is $E_8$. Hence $\Lambda=E_8$, and the $56$ roots are \emph{all} the roots having inner product $1$ with $\omega$. So $\mathcal C$ is determined by the pair $(\Lambda,\omega)$: it consists of the lines spanned by the projections of these roots to $\omega^\perp$. Since the Weyl group is transitive on roots, $\mathcal C$ is unique up to $O(7)$. The set $\cS$ of the optimal configuration also consists of $28$ lines which are pairwise at $\frac13$, and the argument applies to it. After an orthogonal transformation we have $\mathcal C=\cS$.
+
+\Step5 \emph{Every line of $\Sigma\setminus\mathcal C$ has type $\cR$ and lies in $\cR$.} Let $y\in\Sigma\setminus\mathcal C$ and $c\in\mathcal C$. Since $c$ has type $\cS$, it sees $y$ at $0$, $\frac13$ or $x$. The value $\frac13$ is excluded, because then $y\in\mathcal C$ by Step~3. So $\abs{\ip yc}\in\{0,x\}$, and
+\[
+\abs{\ip{\sqrt2y}{s}}\in\bigl\{0,\ \sqrt2\cdot\sqrt{\tfrac32}\cdot\tfrac1{\sqrt3}\bigr\}=\{0,1\}
+\]
+for the vectors $s$ of Step~4. Thus $(\sqrt2y,0)$ has integral products with the generators of $\Lambda=E_8$. As $E_8$ is unimodular, $(\sqrt2y,0)$ is a root of $E_8$ orthogonal to $\omega$. These roots form a root system of type $E_7$, and they span $63$ lines. The lines of $\cR$ see those of $\cS=\mathcal C$ at $0$ and $x$ only, so the same argument shows that they are among these $63$ lines. So the $63$ lines are exactly the lines of $\cR$, and $y\in\cR$.
+
+Suppose that $y$ has type $\cS$. By Step~3 it lies in a set $\mathcal C'$ of $28$ lines of type $\cS$, pairwise at $\frac13$. This set is a class of the equivalence relation different from $\mathcal C$, so $\mathcal C'\subset\Sigma\setminus\mathcal C\subset\cR$. But lines in $\cR$ are at $0$ or $\frac12$. This is a contradiction.
+
+\Step6 \emph{Conclusion.} The support $\Sigma$ consists of the $28$ lines in $\cS$ with mass $m_\cS$ and of $n$ lines in $\cR$ with mass $m_\cR$, where $n\le63$. Since $nm_\cR+28m_\cS=1=63m_\cR+28m_\cS$, we have $n=63$, and $\bar\mu=w_1\nu_\cR+(1-w_1)\nu_\cS$. This completes the proof of Theorem~\ref{thm:e7}.\qed
+
+\subsection{\texorpdfstring{Uniqueness for $E_6+E_6^*$}{Uniqueness for E6+E6*}}\label{sec:uniq6}
+Let $4<p<6$ and write $x=\sqrt{3/8}$. The two distributions are as follows.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & $1$ & $\frac12$ & $\frac14$ & $x$ & $0$\\
+\midrule
+$P_\cR$ & $m_\cR$ & $20m_\cR$ & $0$ & $12m_\cS$ & $15m_\cR+15m_\cS$\\
+$P_\cS$ & $m_\cS$ & $10m_\cS$ & $16m_\cS$ & $16m_\cR$ & $20m_\cR$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The contact triples in Table~\ref{tab:contacts} which contain $\frac14$ are
+\[
+(0,0,\tfrac14),\quad(0,\tfrac14,x),\quad(1,\tfrac14,\tfrac14)^+,\quad(\tfrac12,\tfrac12,\tfrac14)^+,\quad(\tfrac12,\tfrac14,\tfrac14)^-,\quad(\tfrac14,\tfrac14,\tfrac14)^+,\quad(\tfrac14,x,x)^\pm .
+\]
+This gives two facts.
+\begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=3em,start=4]
+\item If $z$ and $y$ are at $\frac14$, then a line sees $z$ at a value in $\{\frac14,\frac12,1\}$ if and only if it sees $y$ at a value in this set.
+\item A contact triple with entries in $\{\frac14,\frac12\}$ which contains $\frac14$ has the sign $(-1)^n$, where $n$ is the number of entries $\frac12$.
+\end{enumerate}
+
+\Step1 \emph{Some pair of lines in $\Sigma$ is at $\frac14$.} A line $z$ sees the mass $16(1-\lambda)m_\cS$ at $\frac14$. If this is zero, then $\lambda=1$ and $z$ has type $\cR$. If this were so for all lines, every line would have mass $m_\cR$, and each line would see $12\rho$ lines at $x$ and $15+15\rho$ lines at $0$. So $3\rho=15\rho-12\rho$ would be an integer. But $2<3\rho<3$ by \eqref{eq:rhorange}.
+
+\Step2 \emph{Components.} Join two lines of $\Sigma$ by an edge if they are at $\frac14$, and let $\mathcal K$ be a connected component with at least two lines. For $z\in\mathcal K$ let $\mathcal N(z)$ be the set consisting of $z$ and of all lines at $\frac14$ or $\frac12$ from $z$. By (T4), $\mathcal N(z)=\mathcal N(y)$ if $z,y$ are joined by an edge, so $\mathcal N=\mathcal N(z)$ is the same set for all $z\in\mathcal K$. Hence two different lines in $\mathcal K$ are at $\frac14$ or $\frac12$. Let $\mathcal W=\mathcal N\setminus\mathcal K$. A line $w\in\mathcal W$ is not at $\frac14$ from any line in $\mathcal K$, so it is at $\frac12$ from all of them.
+
+We choose the signs of the vectors. For different $z,y\in\mathcal K$ let $\eta(z,y)=\sgn\ip zy$ if they are at $\frac14$ and $\eta(z,y)=-\sgn\ip zy$ if they are at $\frac12$, and let $\eta(z,z)=1$. By (T5),
+\begin{equation}\label{eq:cocycle}
+\eta(z,y)\,\eta(y,y')\,\eta(z,y')=1\qquad\text{if two of the three lines are joined by an edge.}
+\end{equation}
+Fix $z_0\in\mathcal K$ and choose the signs of the other vectors such that $\eta(z_0,y)=1$ for all $y$. By \eqref{eq:cocycle}, $\eta(y,y')=1$ for every edge $\{y,y'\}$. If $y=y_0,y_1,\dots,y_l=y'$ is a path, then $\eta(y,y_{i+1})=\eta(y,y_i)\eta(y_i,y_{i+1})=\eta(y,y_i)$ by \eqref{eq:cocycle}, and therefore $\eta(y,y')=1$. Thus all inner products between different vectors in $\mathcal K$ are $\frac14$ or $-\frac12$. Let $w\in\mathcal W$. For an edge $\{y,y'\}$ the triple of $w,y,y'$ is $(\frac12,\frac12,\frac14)$, with positive sign by (T5), so $\ip wy=\ip w{y'}$. Since $\mathcal K$ is connected, we can choose the sign of $w$ such that $\ip wy=\frac12$ for all $y\in\mathcal K$.
+
+\Step3 \emph{The function $\lambda$ is constant on $\mathcal K$.} Let $z,y\in\mathcal K$ with $\ip zy=\frac14$. By \eqref{eq:design1},
+\[
+\int\ip zw\ip yw\bigl(\ip zw^2-\ip yw^2\bigr)\dd\mu(w)=0 .
+\]
+Only lines $w$ with nonzero and different values $\abs{\ip zw},\abs{\ip yw}$ contribute. By the list of contact triples these are $w=z$, $w=y$, and the lines at $(\frac14,\frac12)$ or $(\frac12,\frac14)$ from $(z,y)$. In the last two cases $\ip zw\ip yw=-\frac18$ by (T5). Let $\alpha_1$ and $\alpha_2$ be the masses of the lines at $(\frac14,\frac12)$ and at $(\frac12,\frac14)$, and let $\mu_z,\mu_y$ be the masses of $z$ and $y$. We obtain
+\begin{equation}\label{eq:step3}
+\tfrac{15}{64}(\mu_z-\mu_y)+\tfrac3{128}(\alpha_1-\alpha_2)=0 .
+\end{equation}
+The mass which $z$ sees at $\frac14$ consists of $\mu_y$, of $\alpha_1$, and of the mass of the lines at $(\frac14,\frac14)$. For $y$ it consists of $\mu_z$, $\alpha_2$ and the same third term. Here we used (T4). Let $\Delta=\lambda(z)-\lambda(y)$. The two masses are $16(1-\lambda(z))m_\cS$ and $16(1-\lambda(y))m_\cS$, so
+\[
+\alpha_1-\alpha_2=-16\Delta m_\cS+(\mu_z-\mu_y),\qquad\mu_z-\mu_y=\Delta(m_\cR-m_\cS).
+\]
+With this \eqref{eq:step3} becomes $\frac3{128}\Delta(11m_\cR-27m_\cS)=0$. By \eqref{eq:rhorange}, $\rho\ne\frac{11}{27}$, hence $\Delta=0$. As $\mathcal K$ is connected, $\lambda$ is constant on $\mathcal K$.
+
+Let $\lambda$ be this constant and let $m_{\mathcal K}=\lambda m_\cR+(1-\lambda)m_\cS>0$ be the common mass of the lines in $\mathcal K$. Put
+\[
+a=\frac{\lambda m_\cR}{m_{\mathcal K}},\qquad b=\frac{(1-\lambda)m_\cS}{m_{\mathcal K}},\qquad a+b=1.
+\]
+Every $z\in\mathcal K$ sees $n_1=16b$ lines at $\frac14$, all of them in $\mathcal K$. Let $n_2=\abs{\mathcal K}-1-n_1$ be the number of lines in $\mathcal K$ at $\frac12$ from $z$. The mass at $\frac12$ is $(20a+10b)m_{\mathcal K}$, so
+\begin{equation}\label{eq:n2}
+n_2m_{\mathcal K}+\bar\mu(\mathcal W)=(20-10b)\,m_{\mathcal K}.
+\end{equation}
+Let $s_{\mathcal K}$ be the sum of the vectors in $\mathcal K$. For every $z\in\mathcal K$ the number
+\[
+t=\ip z{s_{\mathcal K}}=1+\frac{n_1}4-\frac{n_2}2
+\]
+is the same, and $\norm{s_{\mathcal K}}^2=\abs{\mathcal K}\,t\ge0$.
+
+\Step4 \emph{The set $\mathcal W$ is empty.} Suppose that $w\in\mathcal W$. Then $\ip w{s_{\mathcal K}}=\frac12\abs{\mathcal K}\ne0$, so $t>0$. By the Cauchy--Schwarz inequality $\frac14\abs{\mathcal K}^2\le\abs{\mathcal K}t$, that is, $1+n_1+n_2\le4+n_1-2n_2$, and therefore $n_2\le1$.
+
+\emph{The case $n_2=1$.} The lines in $\mathcal K$ form $s$ pairs $\{y_i,y_i'\}$ with $\ip{y_i}{y_i'}=-\frac12$, and all other inner products are $\frac14$. The vectors $y_i+y_i'$ have norm $1$ and mutual inner products $1$, so they are all equal to one vector $v$. The vectors $y_i-y_i'$ are orthogonal to $v$ and to each other. So $s+1\le6$, and $b=\frac{n_1}{16}=\frac{2s-2}{16}\le\frac12$. In this case equality holds in the Cauchy--Schwarz inequality above, since $\abs{\mathcal K}=2s$ and $t=\frac s2$. So $w$ is a multiple of $s_{\mathcal K}$, and $\mathcal W$ consists of a single line. By \eqref{eq:n2} its mass is $(19-10b)m_{\mathcal K}\ge14m_{\mathcal K}$. Since $n_1\ge1$, we have $0<b\le\frac12$, hence $0<\lambda<1$ and $m_{\mathcal K}\ge\min(m_\cR,m_\cS)=m_\cS$. On the other hand no line has mass greater than $m_\cR$. This follows from \eqref{eq:mass}, because $\lambda(w)\le1$, as the mass seen at $\frac14$ is nonnegative, and $m_\cS<m_\cR$. So $14m_\cS\le m_\cR$ and $\rho\le\frac1{14}$, a contradiction.
+
+\emph{The case $n_2=0$.} Now $\mathcal K$ consists of $n$ vectors with mutual inner products $\frac14$. They are linearly independent, so $2\le n\le6$. We have $b=\frac{n-1}{16}$ and $t=\frac{n+3}4$, and $\bar\mu(\mathcal W)=(20-10b)m_{\mathcal K}$ by \eqref{eq:n2}. We apply \eqref{eq:design2} with $m=6$ to $u=s_{\mathcal K}$, where $\norm{s_{\mathcal K}}^2=nt$, and keep only the contributions of $\mathcal K$ and $\mathcal W$:
+\[
+m_{\mathcal K}\Bigl(nt^4+(20-10b)\frac{n^4}{16}\Bigr)\le\frac{n^2t^2}{16}.
+\]
+From the definition of $a$ and $b$ we get $\frac1{m_{\mathcal K}}=\frac a{m_\cR}+\frac b{m_\cS}=(36+27\rho)\bigl(a+\frac b\rho\bigr)$. Hence
+\begin{equation}\label{eq:n2zero}
+f(n)\coloneqq\frac{16t^2}n+(20-10b)\frac{n^2}{t^2}\ \le\ (36+27\rho)\Bigl(a+\frac b\rho\Bigr).
+\end{equation}
+Now $f(2)=62.1$, $f(3)=87$, $f(4)>106$, $f(5)>122$ and $f(6)=133.5$. The right side of \eqref{eq:n2zero} is $36+27\rho$ times $a$ plus $27+\frac{36}\rho$ times $b$. By \eqref{eq:rhorange} it is at most $60.1a+73.8b=60.1+13.7b$. This is less than $61$ for $n=2$, where $b=\frac1{16}$, and less than $65$ for $n\le6$. So \eqref{eq:n2zero} fails for all $n$ with $2\le n\le6$.
+
+\Step5 \emph{Up to an orthogonal transformation, $\mathcal K=\cS$, and all lines in $\mathcal K$ have type $\cS$.} Since $\mathcal W=\emptyset$, \eqref{eq:n2} gives $n_2=20-10b=20-\frac58n_1$. So $n_1$ is a positive multiple of $8$, and $n_1\le32$:
+\[
+(n_1,n_2,\abs{\mathcal K})\in\{(8,15,24),\ (16,10,27),\ (24,5,30),\ (32,0,33)\}.
+\]
+For the first triple $t=-\frac92<0$, which is impossible. In the other cases $\abs{\mathcal K}\ge27$.
+
+Let $y'=\frac2{\sqrt3}y$ for $y\in\mathcal K$. These vectors have squared norm $\frac43$ and mutual inner products $\frac13$ or $-\frac23$. Let $\omega_1,\omega_2,\omega_3\in\R^2$ be the vectors with squared norm $\frac23$ and sum zero, so that $\ip{\omega_i}{\omega_j}=-\frac13$ for $i\neq j$. The vectors $(y',\omega_i)\in\R^6\oplus\R^2$ have squared norm $2$ and integral inner products with each other. They generate a root lattice $\Lambda$ of rank at most $8$. It contains the roots $\alpha_1=(0,\omega_1-\omega_2)$ and $\alpha_2=(0,\omega_1-\omega_3)$, and $\ip{\alpha_1}{\alpha_2}=1$. The $\abs{\mathcal K}$ roots $(y',\omega_1)$ have inner product $1$ with $\alpha_1$ and with $\alpha_2$, so they lie in the component of these two roots. By Lemma~\ref{lem:coxeter} this component is $E_8$ and $\abs{\mathcal K}\le27$. Hence $\Lambda=E_8$, $\abs{\mathcal K}=27$ and $n_1=16$. So $b=1$ and $\lambda=0$, that is, the lines in $\mathcal K$ have type $\cS$.
+
+Moreover, the vectors $(y',\omega_1)$ are \emph{all} the roots with inner product $1$ with $\alpha_1$ and $\alpha_2$. So $\mathcal K$ is determined by $(\Lambda,\alpha_1,\alpha_2)$. Since the Weyl group of $E_8$ is transitive on pairs of roots with inner product $1$, $\mathcal K$ is unique up to $O(6)$. The optimal configuration is itself the support of a minimizer, and in it only lines of $\cS$ are at $\frac14$. So the argument applied to it gives a component of $27$ lines contained in $\cS$, which is $\cS$. After an orthogonal transformation we have $\mathcal K=\cS$.
+
+\Step6 \emph{Conclusion.} Let $y\in\Sigma\setminus\mathcal K$. Since $\mathcal W=\emptyset$ and $\mathcal K$ is a component, $y$ sees every line in $\mathcal K$ at $0$ or $x$. Now $\sqrt2\cdot\frac2{\sqrt3}\cdot\sqrt{\frac38}=1$, so $(\sqrt2y,0)$ has integral inner products with the generators of $\Lambda=E_8$. Therefore it is a root of $E_8$ orthogonal to $\alpha_1$ and $\alpha_2$. These roots form a root system of type $E_6$, and they span $36$ lines. As in the case of $E_7$, these are the lines of $\cR$. If $y$ were at $\frac14$ from some line, it would belong to another component, all of whose lines are outside $\mathcal K$ and hence in $\cR$. But lines in $\cR$ are at $0$ or $\frac12$. So $y$ does not see $\frac14$, it has type $\cR$, and its mass is $m_\cR$. If $n\le36$ is the number of these lines, then $nm_\cR+27m_\cS=1$, and \eqref{eq:rho} gives $n=36$. This completes the proof of Theorem~\ref{thm:e6}.\qed
+
+\subsection{Uniqueness for the icosahedron and the dodecahedron}\label{sec:uniq3}
+Let $6<p<8$. Here only (S1) is needed. The proof has two parts: the support is contained in a copy of the configuration, and the weights are determined by the support.
+
+\begin{lemma}\label{lem:cliques}
+Let $\Sigma$ be a set of at least two lines in $\R^3$ such that the triple of any three elements of $\Sigma$ belongs to the list $\cT$ for $\R^3$. Then $\Sigma$ is contained in the image of $\cR\cup\cS$ under an orthogonal transformation.
+\end{lemma}
+
+\begin{proof}
+Let $x,y\in\Sigma$ be different lines. Then $c=\abs{\ip xy}$ is one of the five values $\beta,\frac13,\iota,\delta,\alpha$. Choose signs with $\ip xy=c$. Any other element $z$ of $\Sigma$ can be represented by a vector with $\ip zx>0$. The pair $(\ip zx,\ip zy)$ belongs to a finite set, determined by $\cT$, and it determines $z$ up to the reflection in the plane spanned by $x$ and $y$. This gives a finite set of candidates for each $c$. Two candidates are called compatible if their triples with $x$ and with $y$ belong to $\cT$. The inner product of two candidates is $g\pm\sqrt{h}$ with $g,h\in\Q(\alpha)$. It must be one of the ten numbers $\pm\beta,\dots,\pm\alpha$, which is decided exactly in the field $\Q(\alpha)$. So $\Sigma\setminus\{x,y\}$ is a clique in a finite graph, and it is contained in a maximal clique.
+
+\begin{table}[ht]
+\caption{Exact enumeration in $\R^3$. The value $c$ is the inner product of the first two lines. The sizes include these two lines.}\label{tab:cliques}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$c$ & $\beta$ & $\frac13$ & $\frac1{\sqrt5}$ & $\frac{\sqrt5}3$ & $\alpha$\\
+\midrule
+candidates & $28$ & $26$ & $14$ & $14$ & $28$\\
+maximal cliques & $2$ & $2$ & $1$ & $1$ & $2$\\
+number of lines in each & $16$ & $16$ & $16$ & $16$ & $16$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The numbers of candidates and of maximal cliques are given in Table~\ref{tab:cliques}. In each case all maximal cliques, together with $x$ and $y$, have $16$ lines. For each of them the computation finds a bijection to $\cR\cup\cS$ and signs which transform one Gram matrix into the other exactly. So the two sets of lines are related by an orthogonal transformation. The enumeration is a small exact computation, carried out by \file{src/exact_configurations.py} in the first repository.
+\end{proof}
+
+\begin{lemma}\label{lem:pd}
+Let $p\ge6$ and let $x_1,\dots,x_{16}$ be representatives of the lines in $\cR\cup\cS$. The matrix $\mathcal Q=(\abs{\ip{x_i}{x_j}}^p)$ is positive definite on the space of vectors with coordinate sum zero.
+\end{lemma}
+
+\begin{proof}
+We order the lines such that those in $\cR$ come first. Let $N$ be the $6\times10$ matrix with entry $1$ if a line in $\cR$ and a line in $\cS$ are at $\alpha$, and $0$ if they are at $\beta$. Let $\Pi$ be the $10\times10$ matrix with entry $1$ if two lines in $\cS$ are at $\frac{\sqrt5}3$, and $0$ otherwise. With $s=5^{-p/2}$, $g=(\sqrt5/3)^p$, $h=3^{-p}$ and all-one matrices $J$,
+\[
+\mathcal Q=\begin{pmatrix}(1-s)I+sJ&(\alpha^p-\beta^p)N+\beta^pJ\\ (\alpha^p-\beta^p)N^\tp+\beta^pJ&(1-h)I+(g-h)\Pi+hJ\end{pmatrix}.
+\]
+A direct count gives $NN^\tp=3I+2J$. The matrix $\Pi$ is the adjacency matrix of the Petersen graph: it is $3$-regular and satisfies $\Pi^2+\Pi=2I+J$. So on vectors with sum zero its eigenvalues are $1$ (multiplicity $5$) and $-2$ (multiplicity $4$). Moreover, $N\Pi-N$ is a multiple of $J$. Hence $\Pi N^\tp u=N^\tp u$ for every $u\in\R^6$ with sum zero.
+
+Let $U\subset\R^6$ be the space of vectors with sum zero. For $u\in U$ we have $\norm{N^\tp u}^2=3\norm u^2$. So $N^\tp U$ is the $5$-dimensional eigenspace of $\Pi$ for the eigenvalue $1$, and the eigenspace $U'$ for $-2$ is the set of vectors in $\ker N$ with sum zero. The space of all vectors in $\R^{16}$ with sum zero is the direct sum of $U\oplus N^\tp U$, of $U'$, and of the line spanned by $\mathbf d=(\frac16,\dots,\frac16,-\frac1{10},\dots,-\frac1{10})$. The matrix $\mathcal Q$ maps $U\oplus N^\tp U$ and $U'$ to themselves, and it maps $\mathbf d$ to a vector which is constant on both orbits. So the three subspaces are orthogonal with respect to $\mathcal Q$.
+
+On $U\oplus N^\tp U$ use pairs $(u,\frac1{\sqrt3}N^\tp u')$. The form is given by the matrix
+\[
+\begin{pmatrix}1-s&\sqrt3(\alpha^p-\beta^p)\\ \sqrt3(\alpha^p-\beta^p)&1+g-2h\end{pmatrix}.
+\]
+For $p\ge6$ we have $s\le\frac1{125}$, $h\le\frac1{729}$ and $\alpha^{2p}\le(\alpha^2)^6<0.064$, since $\alpha^2<0.6315$. So the determinant is greater than $0.992\cdot0.997-0.192>0$, and the form is positive definite. On $U'$ the eigenvalue is $1-2g+h>1-2(\frac59)^3>0$. Finally $\mathbf d^\tp\mathcal Q\mathbf d=A+B-2C>0$ by Lemma~\ref{lem:positive}.
+\end{proof}
+
+\begin{proof}[Proof of uniqueness in Theorem~\ref{thm:r3}]
+Let $\mu$ be a minimizer. If the support $\Sigma$ of $\bar\mu$ were a single line, the energy would be $1$, but $E_3(p)<1$ by Proposition~\ref{prop:weights}. So $\Sigma$ has at least two elements, and by Lemma~\ref{lem:support}(a) and Lemma~\ref{lem:cliques} we may assume that $\Sigma\subset\cR\cup\cS$. The measure $\bar\mu$ is given by a vector $\mathbf m\in\R^{16}$ with sum $1$, and $I_p(\mu)=\mathbf m^\tp\mathcal Q\mathbf m$. By Lemma~\ref{lem:pd} this function is strictly convex on the affine space of vectors with sum $1$, so it has only one minimizer there. By Proposition~\ref{prop:weights} and Theorem~\ref{thm:cert} the weights of $w_1\nu_\cR+(1-w_1)\nu_\cS$ minimize it on the set of vectors with nonnegative entries and sum $1$. Strict convexity on this convex set shows that $\bar\mu=w_1\nu_\cR+(1-w_1)\nu_\cS$.
+\end{proof}
+
+\section{\texorpdfstring{Formal verification at $p=5$, $7$ and $5$}{Formal verification at p=5, 7 and 5}}\label{sec:lean}
+
+\subsection{The formal statements}
+At the midpoints of the three intervals the potential $\abs t^p$ is a polynomial in $\abs t$, and the numbers $E(p)$ and $w_1(p)$ are algebraic. For these exponents the lower bound and its attainment have been proved in Lean~4 with Mathlib. The energy is defined for probability measures on the metric sphere of Euclidean space:
+\begin{verbatim}
+noncomputable abbrev Sp (m : Nat) :=
+  Metric.sphere (0 : EuclideanSpace Real (Fin m)) 1
+
+noncomputable def pFrameEnergy (m : Nat) (p : Real)
+    (mu : ProbabilityMeasure (Sp m)) : Real :=
+  integral x : Sp m, integral y : Sp m, |inner Real x y| ^ p d mu d mu
+\end{verbatim}
+Here the notation has been simplified: type coercions are omitted and mathematical symbols are spelled out. The integrals are Bochner integrals with respect to Borel probability measures. The main theorem for $E_7+E_7^*$, \lean{PFrameEnergy.e7_p5_isLeast}, states that the number $(36+16\sqrt3)/2079$ is the least element (\lean{IsLeast}) of the set of all values $I_5(\mu)$, where $\mu$ ranges over the probability measures on $\Sph^6$. The statements for the other two cases have the same form, with the constants \eqref{eq:mid3} and \eqref{eq:mid6}. So each theorem contains the inequality for all measures and the existence of a measure with equality.
+
+The minimizing measures are defined explicitly. They are written as weighted sums of Dirac measures in the modules \lean{PFrameEnergy.Export} and \lean{PFrameR3P7.Export}:
+\[
+\sum_{x\in\cR}\frac{w_1}{n_\cR}\,\delta_x+\sum_{x\in\cS}\frac{1-w_1}{n_\cS}\,\delta_x ,
+\]
+with the values of $w_1$ from \eqref{eq:mid7}, \eqref{eq:mid6} and \eqref{eq:mid3w}. It is also proved that the $91$, $63$ and $16$ points span different lines. The formal statements do not mention root systems. They are statements about explicit unit vectors, which are those of Section~\ref{sec:constructions}. Uniqueness is not part of the formalization.
+
+\begin{table}[ht]
+\caption{Main theorems of the formalization. Those of the first two groups are in the library \protect\lean{PFrameEnergy}, those of the third in \protect\lean{PFrameR3P7}. The names in the second group are in the namespace \protect\lean{PFrameEnergy.E6Dim6P5}, except for the last one.}\label{tab:theorems}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+case & theorem & content\\
+\midrule
+$E_7+E_7^*$, $p=5$ & \lean{e7_p5_lower_bound} & lower bound for all measures\\
+ & \lean{e7_p5_attained} & energy of the measure \lean{E7_p5_measure}\\
+ & \lean{e7_p5_isLeast} & the constant is the least energy\\
+ & \lean{e7_lines_distinct} & the $91$ lines are different\\
+ & \lean{E7_p5_measure_eq_sum} & Dirac sum\\
+\midrule
+$E_6+E_6^*$, $p=5$ & \lean{e6_p5_lower_bound} & lower bound for all measures\\
+ & \lean{e6_p5_attained} & energy of the measure \lean{E6_p5_measure}\\
+ & \lean{e6_p5_isLeast} & the constant is the least energy\\
+ & \lean{e6_lines_distinct} & the $63$ lines are different\\
+ & \lean{PFrameEnergy.E6_p5_measure_eq_sum} & Dirac sum\\
+\midrule
+$\R^3$, $p=7$ & \lean{r3_p7_lower_bound} & lower bound for all measures\\
+ & \lean{r3_p7_attained} & energy of \lean{IcosaDodeca_p7_measure}\\
+ & \lean{r3_p7_isLeast} & the constant is the least energy\\
+ & \lean{lines_distinct} & the $16$ lines are different\\
+ & \lean{IcosaDodeca_p7_measure_eq_sum} & Dirac sum\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Architecture}
+The three formal proofs are independent of the interval computation of Section~\ref{sec:cert}. They use other kernels, with exact algebraic coefficients, and they contain no floating-point numbers. Each proof has four parts.
+
+\subsubsection*{Reduction}
+The module \lean{ThreePoint} contains the measure-theoretic argument of Proposition~\ref{prop:reduction} for an arbitrary probability space (\lean{bound_of_pointwise}). The integrals over the triple product are formed with product measures and rearranged with Fubini's theorem. The module \lean{Reduction} deduces the energy bound (\lean{energy_bound}) from the nonnegativity of a polynomial on the region \eqref{eq:det} in the two sign sectors.
+
+\subsubsection*{Positive definiteness}
+The modules \lean{Harmonic} and \lean{Kernel} prove that the kernels are positive definite. The functions $R_k$ in \eqref{eq:Rk} are written as finite sums of products $\Phi(x)\Phi(y)$. In $\R^3$ this is the representation of $\cos k\vartheta$ by the real and imaginary parts of powers of complex numbers. In $\R^6$ and $\R^7$ it is proved by induction on the dimension. Every identity is a polynomial identity checked by the tactic \lean{ring}. Thus no general theory of spherical harmonics is used. The matrices $\Ah_k$ are given as sums of weighted squares, with $7$ blocks for $E_7+E_7^*$ and $8$ blocks in each of the other two cases. The coefficients belong to $\Z[\sqrt3]$, $\Z[\sqrt6]$ and $\Z[15\alpha]$, where $15\alpha=\sqrt{75+30\sqrt5}$ is a root of $X^4-150X^2+1125$.
+
+\subsubsection*{Nonnegativity}
+The slack polynomial has exact algebraic coefficients. Its nonnegativity is proved by a verified checker. The modules \lean{Checker} and \lean{SlackExact} define functions on lists of integers, and \lean{CheckerSound}, \lean{SlackSound} and \lean{ContactSound} prove that a positive answer implies the inequality. The region is subdivided adaptively by dyadic boxes as in Section~\ref{sec:bnb}. On each box a lower bound is computed in integer arithmetic from a rounded polynomial and a proved bound for the rounding error. Near the contact triples the exact value and gradient are used together with a second-order estimate. The certificates are divided into $48$, $48$ and $40$ modules (\lean{Certs.Shard01} and so on), and the individual calls of the checker are evaluated in the Lean kernel by \texttt{decide +kernel}. The Lean compiler is not used for the evaluation: \lean{native_decide} does not occur in the libraries.
+
+\subsubsection*{Attainment}
+The modules \lean{Attain} and \lean{Finite} define the point sets with integer coordinates, or with coordinates in $\Z[\varphi]$ for $\R^3$, and compute the energy of the weighted measures.
+
+\subsection{Inventory and checks}
+Table~\ref{tab:inventory} lists the sizes of the libraries. They contain no occurrence of \lean{sorry}, and the main theorems depend only on the three standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} of Lean. The axioms used by a theorem are displayed by the command \texttt{\#print axioms}.
+
+\begin{table}[ht]
+\caption{Size of the formalization. The file \protect\lean{PFrameEnergy.Export} covers both $E_7+E_7^*$ and $E_6+E_6^*$ and is counted separately.}\label{tab:inventory}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+part & library & Lean files & lines & shards\\
+\midrule
+$E_7+E_7^*$, $p=5$ & \lean{PFrameEnergy} & $72$ & $12{,}936$ & $48$\\
+$E_6+E_6^*$, $p=5$ & \lean{PFrameEnergy} & $69$ & $23{,}901$ & $48$\\
+\lean{PFrameEnergy.Export} & \lean{PFrameEnergy} & $1$ & $45$ & $0$\\
+icosahedron $+$ dodecahedron, $p=7$ & \lean{PFrameR3P7} & $87$ & $21{,}396$ & $40$\\
+\lean{PFrameR3P7.Export} & \lean{PFrameR3P7} & $1$ & $39$ & $0$\\
+\midrule
+total & & $230$ & $58{,}317$ & $136$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two libraries have $142$ files with $36{,}882$ lines and $88$ files with $21{,}435$ lines, including $136$ certificate shard modules. All main theorems and explicit point-mass export theorems have been checked with \texttt{\#print axioms}, depending only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, and all five top-level theorem and export modules (\lean{PFrameEnergy.Main}, \lean{PFrameEnergy.E6Dim6P5.Main}, \lean{PFrameEnergy.Export}, \lean{PFrameR3P7.Main} and \lean{PFrameR3P7.Export}) have been replayed without error by the standalone program \lean{leanchecker} distributed with Lean (recorded verbatim in \file{workspace/axioms_and_checker.txt}). The program \lean{leanchecker} checks compiled files again with the Lean kernel in a separate process without the elaborator; it protects against elaboration and build errors, though it is not a second implementation of the kernel. For a comparison of the formal statements with this paper, the files that contain the definitions and constants are the three short files in Table~\ref{tab:statements}.
+
+\begin{table}[ht]
+\caption{SHA-256 digests of the files with the definitions and constants. The first two are in the first repository, the third is in the second repository.}\label{tab:statements}
+\footnotesize
+\begin{tabular}{@{}l@{}}
+\toprule
+\file{PFrameEnergy/Statement.lean}\\
+\quad\texttt{6be4c371c48dfb47058482c63f56a33e942df150a325472b40180df896d1eae8}\\
+\file{PFrameEnergy/E6Dim6P5/Statement.lean}\\
+\quad\texttt{c0fab8cad052b985534243d8359d685ffc93ea1f9bd8a9e7a65f6cde01362b59}\\
+\file{PFrameR3P7/Statement.lean}\\
+\quad\texttt{120cba3b0ccd561a0510f29417919f89293d20210ef1cc7a248e6d81a65ffd19}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{From one exponent to an interval}\label{sec:gap}
+The formal proofs cover one exponent in each interval. For all other exponents Theorems~\ref{thm:e7}--\ref{thm:e6} rest on Sections~\ref{sec:cert} and~\ref{sec:unique}. We describe the distance to a formal proof on the whole interval.
+
+The reduction, the energy formulas and the omitted equations (Propositions~\ref{prop:reduction}, \ref{prop:weights}, \ref{prop:cancel} and Lemma~\ref{lem:dependent}) are elementary. The rank statement of Lemma~\ref{lem:rank} is finite exact linear algebra. The positivity of the blocks could be verified with rational $LDL^\tp$ factorizations. New ingredients would be enclosures of $2^{-p}$, $3^{-p/2}$ and similar functions, of $G_p(t)$ and its derivatives, and the solution of the linear systems in Lemma~\ref{lem:solve}. The main obstacle is the size of the search. The interval computation examines $36{,}171{,}898$ boxes, with machine arithmetic, distributed over $1{,}404$ problems in three variables. In the formalization every box is evaluated by the kernel in integer arithmetic, and already one exponent requires $48$, $48$ and $40$ separate certificate modules. A direct translation is therefore not feasible. One would need certificates with much larger boxes, or a verified checker that is executed as compiled code, which would enlarge the set of trusted components.
+
+\section{Concluding remarks}\label{sec:remarks}
+
+\subsection*{The remaining rows}
+The three theorems settle three of the ten configurations of \cite[Table~1]{BGMPV2022} whose optimality was not proved there. The other seven are still open. They are listed in Table~\ref{tab:open}. We make no statement about them.
+
+\begin{table}[ht]
+\caption{Configurations in \cite[Table~1]{BGMPV2022} whose optimality remains conjectural.}\label{tab:open}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+space & $\R^3$ & $\R^4$ & $\R^5$ & $\R^6$ & $\R^8$\\
+\midrule
+number of lines & $11$ & $11$ and $24$ & $16$ and $41$ & $22$ & $36$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two features made the present cases accessible. First, the energy on the configuration is a quadratic function of one weight, so the optimal value and the null vectors are known in closed form. If a configuration has more orbits under its symmetry group, then the optimal weights solve a larger linear system, which can still be treated by the method of Section~\ref{sec:family}. If the positions of the lines also depend on $p$, the contact triples move with $p$, and the forced equations have to be combined with the equations for the critical points. Secondly, the three-point bound is sharp here. We do not know whether this is so for the seven remaining rows.
+
+\subsection*{Uniqueness}
+The proofs in Section~\ref{sec:unique} use the certificate only through (S1), (S2) and the range of the ratio $\rho$. For $E_7+E_7^*$ and $E_6+E_6^*$ the combinatorial information in the list of contact triples leads to a lattice which must be $E_8$. The configurations arise as the parts of $E_8$ over a sublattice $A_1$ and $A_2$, respectively.
+
+\subsection*{Further questions}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item Find certificates for whole intervals which are small enough for a formal proof. The case $E_7+E_7^*$, with the smallest number of boxes, seems the most suitable one.
+\item Formalize the uniqueness proofs. The proof for $E_7+E_7^*$ requires (S1), (S2), and the facts on root lattices in Lemma~\ref{lem:coxeter}.
+\item Give a conceptual proof of the three-point inequalities. The kernels used here were found numerically, and we have no description of them in terms of the lattices.
+\item Determine which of the seven remaining configurations admit sharp three-point bounds.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{BachocVallentin2008}
+C.~Bachoc and F.~Vallentin, \emph{New upper bounds for kissing numbers from semidefinite programming}, J. Amer. Math. Soc. \textbf{21} (2008), no.~3, 909--924.
+
+\bibitem{BallingerEtAl2009}
+B.~Ballinger, G.~Blekherman, H.~Cohn, N.~Giansiracusa, E.~Kelly, and A.~Sch\"urmann, \emph{Experimental study of energy-minimizing point configurations on spheres}, Experiment. Math. \textbf{18} (2009), no.~3, 257--283.
+
+\bibitem{BenedettoFickus2003}
+J.~J. Benedetto and M.~Fickus, \emph{Finite normalized tight frames}, Adv. Comput. Math. \textbf{18} (2003), nos.~2--4, 357--385.
+
+\bibitem{BGMPV2021}
+D.~Bilyk, A.~Glazyrin, R.~Matzke, J.~Park, and O.~Vlasiuk, \emph{Energy on spheres and discreteness of minimizing measures}, J. Funct. Anal. \textbf{280} (2021), no.~11, 108995.
+
+\bibitem{BGMPV2022}
+D.~Bilyk, A.~Glazyrin, R.~Matzke, J.~Park, and O.~Vlasiuk, \emph{Optimal measures for $p$-frame energies on spheres}, Rev. Mat. Iberoam. \textbf{38} (2022), no.~4, 1129--1160, arXiv:1908.00885.
+
+\bibitem{CohnKumar2007}
+H.~Cohn and A.~Kumar, \emph{Universally optimal distribution of points on spheres}, J. Amer. Math. Soc. \textbf{20} (2007), no.~1, 99--148.
+
+\bibitem{CohnWoo2012}
+H.~Cohn and J.~Woo, \emph{Three-point bounds for energy minimization}, J. Amer. Math. Soc. \textbf{25} (2012), no.~4, 929--958.
+
+\bibitem{DelsarteGoethalsSeidel1977}
+P.~Delsarte, J.~M. Goethals, and J.~J. Seidel, \emph{Spherical codes and designs}, Geom. Dedicata \textbf{6} (1977), no.~3, 363--388.
+
+\bibitem{EhlerOkoudjou2012}
+M.~Ehler and K.~A. Okoudjou, \emph{Minimization of the probabilistic $p$-frame potential}, J. Statist. Plann. Inference \textbf{142} (2012), no.~3, 645--659.
+
+\bibitem{Park2026}
+J.~Park, \emph{Discreteness, finite rank, and stability of $p$-frame energy minimizers}, preprint, arXiv:2609.32973, 2026.
+
+\bibitem{Riley2026}
+D.~Riley, \emph{A sufficient condition for minimizing the energy of configurations on $S^1$ with an application to the $p$-frame potentials}, preprint, arXiv:2612.29816, 2026.
+
+\end{thebibliography}
+
+\end{document}

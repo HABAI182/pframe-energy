@@ -1,0 +1,26 @@
+# Verbatim Lean 4 axiom and leanchecker verification log (generated 2026-12-25T04:01:54-08:00)
+# Toolchain: leanprover/lean4:v4.36.0
+
+## #print axioms (PFrameEnergy)
+'PFrameEnergy.e7_p5_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFrameEnergy.e7_p5_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFrameEnergy.e7_p5_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFrameEnergy.E7_p5_measure_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFrameEnergy.E6Dim6P5.e6_p5_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFrameEnergy.E6Dim6P5.e6_p5_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFrameEnergy.E6Dim6P5.e6_p5_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFrameEnergy.E6_p5_measure_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## #print axioms (PFrameR3P7)
+'PFrameR3P7.r3_p7_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFrameR3P7.r3_p7_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFrameR3P7.r3_p7_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFrameR3P7.IcosaDodeca_p7_measure_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFrameR3P7.pFrameEnergy3_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Standalone leanchecker replay (sequential, 1 process at a time)
+PASS=0  PFrameEnergy.Main  (29.9s)
+PASS=0  PFrameEnergy.E6Dim6P5.Main  (25.9s)
+PASS=0  PFrameEnergy.Export  (25.9s)
+PASS=0  PFrameR3P7.Main  (30.6s)
+PASS=0  PFrameR3P7.Export  (25.9s)
